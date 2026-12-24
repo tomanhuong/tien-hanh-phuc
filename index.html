@@ -239,6 +239,8 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
 .hd ol,.hd ul{padding-left:22px}
 .hd .bang{margin-top:8px}
 .hd-vi{background:rgba(255,212,0,.06);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0}
+#hd-goi{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hd li{margin-bottom:6px}
 .hd-them{margin-top:8px;font-size:.95rem;color:var(--txt2)}
 .hd-xong{color:var(--txt)}
 .hd-nut{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -603,27 +605,28 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
         <h2>Bắt đầu từ đây</h2>
         <div id="hd-tien-do"></div>
       </div>
-      <input class="o-tim" style="margin:0 0 4px" id="hd-tim" placeholder="Tìm: tạo ví, xoá khoản, quên mã…" inputmode="search">
+      <input class="o-tim" style="margin:0 0 4px" id="hd-tim" placeholder="Hỏi: bán hết vàng thì ghi thế nào?" inputmode="search">
       <p class="ghi-chu-nho" id="hd-kq" style="margin:0 0 8px"></p>
+      <div id="hd-goi"></div><div class="hd an" id="hd-ra"></div>
       <div class="hd">
         <details class="hd-gd" id="hdg-dau"><summary><span class="hd-ico">🚀</span><span>Ngày đầu<small>làm 1 lần · 20 phút · bước 1–6</small></span><span class="hd-dem" data-hd-dem="dau"></span></summary>
           <details class="hd-buoc" id="hd-b1" data-buoc="1"><summary><span class="hd-so" data-hd-so="1">1</span><span>Vào app lần đầu</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Mỗi người có mã khoá riêng, nên sổ chỉ hai vợ chồng mở được, và app biết ai đang ghi.</p>
-            <ol><li>Mở app → chọn <b>Chồng</b> → bấm <b>Lần đầu dùng? Kích hoạt</b>.</li><li>Nhập <b>mã kích hoạt 6 số</b>. Chồng lấy mã trong Apps Script (hàm <i>khoiTao</i>); vợ nhận mã do chồng tạo ở bước 5.</li><li>Đặt <b>mã khoá</b> 6–8 số, nhập lại lần nữa → <b>Kích hoạt và vào sổ</b>.</li><li>Đưa app ra màn hình chính: iPhone: Safari → nút Chia sẻ → <i>Thêm vào MH chính</i>. Android: Chrome → ⋮ → <i>Thêm vào màn hình chính</i>.</li></ol>
+            <ol><li>Mở app. Ở dòng "Tôi là", chạm <b>Chồng</b>. (Máy của vợ thì chạm <b>Vợ</b>.)</li><li>Chạm dòng <b>Lần đầu dùng? Kích hoạt</b>.</li><li>Gõ <b>mã kích hoạt 6 số</b>. Mã của chồng: lấy trong Apps Script, chạy hàm khoiTao. Mã của vợ: chồng tạo ở bước 5.</li><li>Nghĩ ra một <b>mã khoá</b> từ 6 đến 8 số, gõ vào ô mã khoá.</li><li>Gõ lại mã khoá đó lần nữa ở ô dưới.</li><li>Chạm <b>Kích hoạt và vào sổ</b>.</li><li>Đưa app ra màn hình chính. iPhone: mở bằng Safari → chạm nút Chia sẻ (ô vuông có mũi tên lên) → chạm <b>Thêm vào MH chính</b>. Android: mở bằng Chrome → chạm <b>⋮</b> → chạm <b>Thêm vào màn hình chính</b>.</li><li>Từ nay chỉ mở app bằng biểu tượng đó.</li></ol>
             <div class="hd-them">Lần sau mở app là vào thẳng. Máy chỉ hỏi lại mã khoá khi 30 ngày liền không mở app.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> màn <b>Thiết lập sổ</b> có 4 khối đánh số.</p>
             <div class="hd-nut"><button class="nut-nho" data-hd-mo="2">Tiếp: 2 · Khai sổ ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b2" data-buoc="2"><summary><span class="hd-so" data-hd-so="2">2</span><span>Khai sổ: tên, ngày bắt đầu, mục tiêu để dành<small>Chồng</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> <b>Ngày bắt đầu</b> là mốc của cả sổ: mọi số dư, giá trị đầu kỳ tính tại ngày này, và không ghi được khoản nào trước ngày này. <b>Mục tiêu để dành</b> dùng để gợi ý ngân sách và chấm ngăn Chi phí.</p>
-            <ol><li>Ở khối <b>1 · Sổ của nhà mình</b>: gõ tên sổ, tên chồng, tên vợ.</li><li><b>Ngày bắt đầu ghi sổ</b>: chọn ngày 1 của tháng muốn bắt đầu theo dõi (VD 01/10). Vào sổ rồi thì ngày này không đổi được nữa.</li><li><b>Mục tiêu để dành</b>: phần trăm thu nhập muốn giữ lại mỗi tháng (gợi ý 30).</li><li>Bấm <b>Lưu thông tin sổ</b>.</li></ol>
+            <ol><li>Kéo tới khối <b>1 · Sổ của nhà mình</b>.</li><li>Ô <b>Tên sổ</b>: gõ tên, VD "Nhà mình".</li><li>Ô <b>Ngày bắt đầu ghi sổ</b>: chọn ngày 1 của tháng muốn bắt đầu. Vào sổ rồi thì không đổi được nữa.</li><li>Ô <b>Tên chồng</b> và <b>Tên vợ</b>: gõ tên hai người.</li><li>Ô <b>Mục tiêu để dành</b>: gõ số phần trăm muốn giữ lại mỗi tháng, VD 30.</li><li>Chạm <b>Lưu thông tin sổ</b>.</li></ol>
             
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> thông báo "Đã lưu", các khối 2–4 mở ra.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="so">Mở Thiết lập sổ ›</button><button class="nut-nho" data-hd-mo="3">Tiếp: 3 · Tạo ví ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b3" data-buoc="3"><summary><span class="hd-so" data-hd-so="3">3</span><span>Tạo ví: mọi nơi đang giữ tiền<small>Chồng</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Mỗi khoản chi, thu phải nói tiền ra, vào <b>ví nào</b>. Nhờ vậy app tự tính số dư từng ví, biết tiền đang nằm đâu, và sau này so được với tiền thật để bắt khoản quên ghi. Tổng tiền trong ví cũng là quỹ khẩn cấp của nhà mình.</p>
-            <ol><li>Ở khối <b>2 · Ví và số dư đầu kỳ</b> bấm <b>＋ Thêm ví</b>. (Sổ đã dùng rồi: tab <b>Tài sản</b> → <b>＋ Ví</b>.)</li><li><b>Tên ví</b>: tên dễ nhận ra, VD "Techcombank chồng", "Tiền mặt vợ".</li><li><b>Loại</b>: Tiền mặt, Ngân hàng, Ví điện tử hoặc Tiết kiệm. <b>Của</b>: Chồng, Vợ hoặc Chung.</li><li><b>Số dư đầu kỳ</b>: số tiền thật trong ví <b>vào ngày bắt đầu sổ</b> (xem app ngân hàng, đếm tiền mặt). Ví trống thì nhập 0.</li><li>Bấm <b>Lưu</b>. Làm lại cho từng ví: mỗi tài khoản ngân hàng, tiền mặt của mỗi người, ví điện tử, sổ tiết kiệm.</li></ol>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình. (Đang thiết lập sổ thì kéo tới khối <b>2 · Ví và số dư đầu kỳ</b>.)</li><li>Chạm <b>＋ Ví</b> (hoặc <b>＋ Thêm ví</b>).</li><li>Ô <b>Tên ví</b>: gõ tên dễ nhận ra, VD "Techcombank chồng".</li><li>Ô <b>Loại</b>: chọn Tiền mặt, Ngân hàng, Ví điện tử hoặc Tiết kiệm.</li><li>Ô <b>Của</b>: chọn Chồng, Vợ hoặc Chung.</li><li>Mở app ngân hàng hoặc đếm tiền mặt. Gõ số tiền có <b>vào ngày bắt đầu sổ</b> vào ô <b>Số dư đầu kỳ</b>. Ví trống thì gõ 0.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>Làm lại từ đầu cho từng ví khác: mỗi tài khoản ngân hàng, tiền mặt của mỗi người, sổ tiết kiệm.</li></ol>
             <div class="hd-them">📥 <b>Nhiều ví? Nhanh hơn:</b> bấm banner <b>Nhập Excel ›</b> → tải file mẫu → điền số dư → tải lên → <b>Áp dụng</b>. Một file khai luôn cả tài sản (bước 4).</div>
             <div class="hd-them">Sổ tiết kiệm khai là <b>ví</b> (loại Tiết kiệm). Chứng khoán khai ở <b>tài sản lớp 4</b>, không khai ví tiền chờ. Thiếu ví nào cũng được thêm sau.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> mỗi ví một dòng kèm số dư bên phải.</p>
@@ -631,7 +634,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
           </details>
           <details class="hd-buoc" id="hd-b4" data-buoc="4"><summary><span class="hd-so" data-hd-so="4">4</span><span>Khai tài sản và nợ (bỏ qua được)<small>Chồng</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Để app tính <b>Của cải thật</b> (có − nợ), vẽ <b>tháp tài sản</b>, và chấm 2 ngăn Nợ, Tài sản. Chưa khai thì 2 ngăn này hiện xám.</p>
-            <ol><li>Ở khối <b>3 · Tài sản và nợ</b> bấm <b>＋ Tài sản</b>: tên, <b>lớp tháp</b> (bảng bên dưới), giá trị tại ngày bắt đầu sổ → <b>Lưu</b>.</li><li>Tiền cho người khác vay: <b>Kiểu</b> = <i>Cho vay (phải thu)</i>.</li><li>Bấm <b>＋ Khoản nợ</b>: tên, gốc còn nợ tại ngày bắt đầu, lãi suất %/năm, trả dự kiến mỗi tháng → <b>Lưu</b>.</li><li>Bấm <b>Xong, vào sổ</b> (cần ít nhất 1 ví).</li></ol>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình. (Đang thiết lập sổ thì kéo tới khối <b>3 · Tài sản và nợ</b>.)</li><li>Chạm <b>＋ Tài sản</b>.</li><li>Ô <b>Tên</b>: gõ tên, VD "Vàng vợ cầm".</li><li>Ô <b>Lớp tháp</b>: chọn theo bảng bên dưới. Vàng là lớp 2.</li><li>Ô <b>Giá trị</b>: gõ giá trị tính tại ngày bắt đầu sổ.</li><li>Vàng thì gõ thêm ô <b>Số lượng</b>, VD "25 chỉ". Có số chỉ thì app mới tự nhân giá.</li><li>Tiền, vàng đang cho người khác mượn: ô <b>Kiểu</b> chọn <b>Cho vay (phải thu)</b>.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>Có nợ: chạm <b>＋ Nợ</b> (hoặc <b>＋ Khoản nợ</b>), gõ tên, gốc còn nợ, lãi suất mỗi năm, số trả mỗi tháng, rồi chạm <b>Lưu</b>.</li><li>Đang thiết lập sổ: kéo xuống cuối, chạm <b>Xong, vào sổ</b>.</li></ol>
             <div class="hd-them">📥 Đã điền file Excel ở bước 3 thì tài sản, nợ vào luôn; chỉ cần bấm <b>Xong, vào sổ</b>.</div>
             <div class="hd-them"><table class="bang"><tr><td>2 · Bảo vệ</td><td>vàng, ngoại tệ, cho vay, bảo hiểm tích luỹ</td></tr><tr><td>3 · Tạo thu nhập</td><td>cổ phần có cổ tức, nhà cho thuê, trái phiếu</td></tr><tr><td>4 · Tăng trưởng</td><td>cổ phiếu (mỗi sàn một dòng, giá trị cổ phiếu trên sàn), ETF, đất để lâu</td></tr><tr><td>5 · Mạo hiểm</td><td>tiền điện tử, phái sinh</td></tr><tr><td>1 · Vô hình</td><td>kiến thức, sức khoẻ (không cộng vào tổng)</td></tr></table></div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> màn <b>Nhà mình</b> có 4 ô ngăn và số <b>Của cải thật</b>.</p>
@@ -639,14 +642,14 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
           </details>
           <details class="hd-buoc" id="hd-b5" data-buoc="5"><summary><span class="hd-so" data-hd-so="5">5</span><span>Mời vợ cùng ghi<small>Chồng</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Mỗi người ghi phần mình trên máy mình, ngay khi tiêu. Báo cáo tách được <b>Vợ</b>, <b>Chồng</b>, và cộng lại thành <b>Gia đình</b>.</p>
-            <ol><li>Chồng: ☰ → <b>Cài đặt</b> → khối <b>Hai vợ chồng</b> → <b>Tạo mã mời vợ</b>. (Lúc thiết lập sổ thì ở khối 4.)</li><li>Gửi mã 6 số cho vợ (mã dùng 1 lần, hạn 7 ngày).</li><li>Vợ: mở app → chọn <b>Vợ</b> → <b>Lần đầu dùng? Kích hoạt</b> → nhập mã → đặt mã khoá riêng.</li></ol>
+            <ol><li>Trên máy chồng: chạm nút <b>☰</b> ở góc trên bên phải.</li><li>Chạm <b>Cài đặt</b>.</li><li>Kéo tới khối <b>Hai vợ chồng</b>, chạm <b>Tạo mã mời vợ</b>.</li><li>Gửi 6 số vừa hiện cho vợ. Mã dùng 1 lần, hạn 7 ngày.</li><li>Trên máy vợ: mở app, chạm <b>Vợ</b>.</li><li>Chạm <b>Lần đầu dùng? Kích hoạt</b>, gõ 6 số đó.</li><li>Gõ mã khoá riêng của vợ 2 lần, chạm <b>Kích hoạt và vào sổ</b>.</li></ol>
             
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> Cài đặt ghi "<i>tên vợ</i> · đã vào sổ".</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="moi">Mở chỗ mời vợ ›</button><button class="nut-nho" data-hd-mo="6">Tiếp: 6 · Ghi khoản đầu tiên ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b6" data-buoc="6"><summary><span class="hd-so" data-hd-so="6">6</span><span>Ghi khoản đầu tiên</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Mọi con số trong app (báo cáo, ngân sách, 4 ngăn, tháp) đều tính từ các khoản ghi. Ghi đúng ngay từ khoản đầu.</p>
-            <ol><li>Bấm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Chọn <b>Chi</b> hoặc <b>Thu</b> → gõ số tiền.</li><li>Chạm một danh mục (Ăn, Đi lại, Tiền lương…). Thiếu loại nào: ô cuối <b>✎ Thêm, sửa danh mục</b>.</li><li>Xem lại <b>ví</b> và <b>ngày</b> → <b>Lưu</b>.</li></ol>
+            <ol><li>Chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Tiền tiêu ra: để ở <b>Chi</b>. Tiền nhận vào: chạm <b>Thu</b>.</li><li>Gõ số tiền. VD 85 nghìn thì gõ 85000.</li><li>Chạm một ô khoản mục, VD <b>Ăn</b>. Ô được chọn sẽ sáng lên. Bàn phím che thì kéo lên.</li><li>Ô <b>Ngày</b>: đúng ngày tiêu chưa? Chưa thì chạm để đổi.</li><li>Ô <b>Trả từ ví</b>: chọn ví đã trả tiền. (Khoản thu thì ô này là <b>Tiền về ví</b>.)</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
             
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> khoản vừa ghi ở <b>Ghi gần đây</b> trên Nhà mình; Thu/Chi tháng và số dư ví đổi theo.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ghi">Ghi khoản đầu tiên ›</button><button class="nut-nho" data-hd-mo="7">Tiếp: 7 · Ghi chi, thu mỗi ngày ›</button></div>
@@ -655,7 +658,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
         <details class="hd-gd" id="hdg-ngay"><summary><span class="hd-ico">✍️</span><span>Mỗi ngày<small>1 phút · bước 7</small></span><span class="hd-dem" data-hd-dem="ngay"></span></summary>
           <details class="hd-buoc" id="hd-b7" data-buoc="7"><summary><span class="hd-so" data-hd-so="7">7</span><span>Ghi chi, thu mỗi ngày</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Ghi ngay lúc tiêu thì không quên, mất 10 giây. Để dồn cuối ngày là bắt đầu thiếu.</p>
-            <ol><li>Tiêu xong → <b>＋ Ghi</b> → số tiền → danh mục → <b>Lưu</b>. Ghi liền nhiều khoản: bấm <b>Ghi tiếp</b>.</li><li>Ghi hộ người kia: đổi ô <b>Của</b>.</li><li>Chuyển tiền giữa ví, mua vàng, vay, trả nợ: tab <b>Chuyển &amp; tài sản</b> (xem Tra cứu).</li><li>Lương, tiền nhà hằng tháng: cài <b>Khoản định kỳ</b> một lần, đến ngày app hỏi "Lương 30tr tháng này?", bấm <b>Ghi</b>.</li><li>Ghi nhầm: tab <b>Sổ</b> → chạm khoản → sửa hoặc <b>Xoá khoản này</b>.</li></ol>
+            <ol><li>Vừa tiêu xong, chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Gõ số tiền.</li><li>Chạm ô khoản mục, VD <b>Ăn</b>.</li><li>Xem lại ô <b>Trả từ ví</b>, rồi chạm <b>Lưu</b>.</li><li>Còn khoản khác: chạm <b>Ghi tiếp</b> ở thông báo cuối màn hình.</li><li>Ghi hộ vợ hoặc chồng: trước khi Lưu, đổi ô <b>Của</b>.</li></ol>
             
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> từ 9 giờ tối Nhà mình nhắc "Hôm nay đã ghi n khoản. Còn khoản nào?".</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ghi">Ghi một khoản ›</button><button class="nut-nho" data-hd-mo="8">Tiếp: 8 · Đối soát ví ›</button></div>
@@ -664,7 +667,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
         <details class="hd-gd" id="hdg-tuan"><summary><span class="hd-ico">🧮</span><span>Mỗi Chủ nhật<small>2 phút · bước 8</small></span><span class="hd-dem" data-hd-dem="tuan"></span></summary>
           <details class="hd-buoc" id="hd-b8" data-buoc="8"><summary><span class="hd-so" data-hd-so="8">8</span><span>Đối soát ví</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Quên ghi là chuyện thường. Mỗi tuần so số dư trong sổ với tiền thật thì lệch nhỏ, còn nhớ ra khoản nào; để cả tháng thì không lần ra.</p>
-            <ol><li>☰ → <b>Đối soát ví</b> → chạm một ví.</li><li>Mở app ngân hàng hoặc đếm tiền mặt → nhập <b>Số dư thật</b>.</li><li>Khớp → bấm <b>Khớp – lưu đối soát</b>.</li><li>Lệch → nhớ ra khoản quên: <b>Ghi khoản … bị thiếu</b>. Không nhớ: <b>Ghi "Chênh lệch chưa rõ"</b> để ví khớp lại.</li></ol>
+            <ol><li>Chạm nút <b>☰</b> ở góc trên bên phải.</li><li>Chạm <b>Đối soát ví</b>.</li><li>Chạm một ví.</li><li>Mở app ngân hàng xem số dư, hoặc đếm tiền mặt.</li><li>Gõ số đó vào ô <b>Số dư thật</b>.</li><li>Khớp: chạm <b>Khớp – lưu đối soát</b>. Xong ví này.</li><li>Lệch mà nhớ ra khoản quên: chạm <b>Ghi khoản … bị thiếu</b>, chọn khoản mục, chạm <b>Lưu</b>.</li><li>Lệch mà không nhớ: chạm <b>Không nhớ – ghi "Chênh lệch chưa rõ"</b>.</li><li>Làm lại cho từng ví khác.</li></ol>
             <div class="hd-them">📥 Đối soát cả loạt mỗi tháng: ☰ → <b>Nhập Excel</b> → tải file mẫu → sửa số dư thật → tải lên. Ví lệch tự ghi "Chênh lệch chưa rõ".</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> lịch sử đối soát có dòng "✓ Khớp".</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="doisoat">Đối soát ngay ›</button><button class="nut-nho" data-hd-mo="9">Tiếp: 9 · Đặt ngân sách tháng ›</button></div>
@@ -673,35 +676,35 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
         <details class="hd-gd" id="hdg-thang"><summary><span class="hd-ico">📅</span><span>Đầu mỗi tháng<small>15 phút · bước 9–13</small></span><span class="hd-dem" data-hd-dem="thang"></span></summary>
           <details class="hd-buoc" id="hd-b9" data-buoc="9"><summary><span class="hd-so" data-hd-so="9">9</span><span>Đặt ngân sách tháng</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Ngân sách là <b>phanh</b>: báo trước khi vượt, không phải biết sau khi đã tiêu. Ghi một khoản chạm 80% hạn mức là app báo ngay.</p>
-            <ol><li>Tab <b>Báo cáo</b> → <b>Ngân sách ›</b> → <b>Đặt ngân sách tháng …</b>.</li><li>Bấm <b>Điền theo gợi ý</b>: tổng = thu bình quân 3 tháng × (100% − mục tiêu để dành), chia theo cách nhà mình hay chi.</li><li>Sửa số nào muốn; ô để trống = không đặt hạn mức → <b>Lưu</b>.</li></ol>
+            <ol><li>Chạm <b>Báo cáo</b> ở thanh dưới.</li><li>Chạm <b>Ngân sách ›</b>.</li><li>Chạm <b>Đặt ngân sách tháng này</b>.</li><li>Chạm <b>Điền theo gợi ý</b>. App tự điền dựa vào các tháng trước. Chưa có nút này thì tự gõ số.</li><li>Muốn sửa số nào thì chạm ô đó rồi gõ. Để trống là không đặt hạn mức.</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
             <div class="hd-them">Tháng mới, app điền sẵn theo tháng trước.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> thanh màu từng danh mục: xanh đúng nhịp, vàng sắp chạm, đỏ vượt.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ngansach">Đặt ngân sách ›</button><button class="nut-nho" data-hd-mo="10">Tiếp: 10 · Xem báo cáo tháng ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b10" data-buoc="10"><summary><span class="hd-so" data-hd-so="10">10</span><span>Xem báo cáo tháng</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Biết tiền đi đâu: danh mục nào lớn nhất, ai chi bao nhiêu, so với tháng trước tăng hay giảm.</p>
-            <ol><li>Tab <b>Báo cáo</b> → chọn kỳ (Ngày, Tuần, Tháng, Quý, Năm, Tự chọn); ‹ › để lùi, tới.</li><li>Chọn <b>Gia đình</b>, <b>Vợ</b> hoặc <b>Chồng</b>.</li><li>Chạm một danh mục → xem từng khoản.</li></ol>
-            <div class="hd-them">Chỉ tính thu, chi thật và tiền lãi vay. Mua bán tài sản, chuyển ví, cho vay, vay, trả gốc không tính.</div>
+            <ol><li>Chạm <b>Báo cáo</b> ở thanh dưới.</li><li>Ô chọn trên cùng: chọn <b>Tháng</b>. Muốn xem tuần, quý, năm thì chọn ở đây.</li><li>Chạm <b>‹</b> để lùi về tháng trước, <b>›</b> để tới tháng sau.</li><li>Chạm <b>Gia đình</b>, <b>Vợ</b> hoặc <b>Chồng</b> để xem của ai.</li><li>Chạm một dòng khoản mục, VD Ăn, để xem từng khoản bên trong.</li></ol>
+            <div class="hd-them">Chỉ tính thu, chi thật và tiền lãi vay. Mua bán tài sản, chuyển ví, cho vay, vay, trả gốc không tính. Vàng đem tặng tính là chi, vàng được tặng tính là thu.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> Thu · Chi · Để dành và câu so với kỳ trước.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="baocao">Mở báo cáo ›</button><button class="nut-nho" data-hd-mo="11">Tiếp: 11 · Đọc sức khoẻ 4 ngăn ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b11" data-buoc="11"><summary><span class="hd-so" data-hd-so="11">11</span><span>Đọc sức khoẻ 4 ngăn</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Báo cáo cho biết tiêu bao nhiêu; 4 ngăn cho biết <b>nên chỉnh chỗ nào</b>: Thu nhập, Chi phí, Nợ, Tài sản, mỗi ngăn một màu.</p>
-            <ol><li>Nhà mình → khối <b>Sức khoẻ 4 ngăn</b>: xem ô nào chấm đỏ.</li><li>Chạm ô đó → đọc từng chỉ số và mục <b>Nên làm gì</b>.</li><li><b>Tuần hoàn ›</b> để xem dòng tiền giữa 4 ngăn và giai đoạn tài chính (Em bé → … → Tự do).</li></ol>
+            <ol><li>Chạm <b>Nhà mình</b> ở góc dưới bên trái.</li><li>Xem khối <b>Sức khoẻ 4 ngăn</b>: ô nào có chấm đỏ là đang yếu.</li><li>Chạm ô đó.</li><li>Đọc từng chỉ số, rồi đọc mục <b>Nên làm gì</b>.</li><li>Quay lại Nhà mình, chạm <b>Tuần hoàn ›</b> để xem tiền chảy giữa 4 ngăn.</li></ol>
             <div class="hd-them">Chấm xám = chưa đủ số (chưa có thu, chi, tài sản hay ngân sách tháng đó).</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> biết ngăn nào yếu và vì sao.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ngan">Xem 4 ngăn ›</button><button class="nut-nho" data-hd-mo="12">Tiếp: 12 · Đặt Kaizen cho ngăn yếu ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b12" data-buoc="12"><summary><span class="hd-so" data-hd-so="12">12</span><span>Đặt Kaizen cho ngăn yếu</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Biết yếu mà không đặt việc cụ thể thì tháng sau vẫn yếu. Kaizen là <b>một</b> điều chỉnh nhỏ, có đích, có hạn, app tự chấm khi hết hạn.</p>
-            <ol><li>Ở ngăn đang yếu bấm <b>＋ Kaizen</b>.</li><li>Chọn chỉ số, đặt đích, chọn hạn (1–3 tháng), ghi việc sẽ làm → <b>Tạo Kaizen</b>.</li><li>Người kia bấm <b>Góp ý kiến</b> để hai vợ chồng cùng thống nhất.</li></ol>
+            <ol><li>Chạm <b>Nhà mình</b> → chạm ngăn đang có chấm đỏ.</li><li>Chạm <b>＋ Kaizen</b>.</li><li>Ô <b>Chỉ số muốn cải thiện</b>: chọn một chỉ số.</li><li>Ô <b>Đích</b>: gõ con số muốn đạt.</li><li>Ô <b>Hạn</b>: chọn tháng phải xong.</li><li>Ô <b>Việc sẽ làm</b>: gõ một việc cụ thể, VD "Mỗi tuần chỉ ăn ngoài 1 lần".</li><li>Chạm <b>Tạo Kaizen</b>.</li><li>Người kia mở ☰ → <b>Kaizen</b> → chạm <b>Góp ý kiến</b>, gõ ý kiến, chạm <b>Lưu</b>.</li></ol>
             
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> Kaizen nằm ở ☰ → Kaizen → <b>Đang làm</b>.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="kaizen">Mở Kaizen ›</button><button class="nut-nho" data-hd-mo="13">Tiếp: 13 · Chốt tháng trước ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b13" data-buoc="13"><summary><span class="hd-so" data-hd-so="13">13</span><span>Chốt tháng trước<small>Chồng hoặc vợ</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Kiểm lại một lượt rồi <b>khoá</b> để số tháng cũ không bị sửa nhầm; app chụp lại các chỉ số làm mốc so sánh.</p>
-            <ol><li>☰ → <b>Chốt tháng</b> (app mở sẵn tháng trước).</li><li>Làm 4 bước: ① đối soát mọi ví quanh cuối tháng · ② định giá tài sản quá hạn · ③ xem 4 ngăn · ④ Kaizen. Bước nào không làm được: <b>Bỏ qua</b> + ghi lý do.</li><li>Bấm <b>Khoá tháng …</b>.</li></ol>
+            <ol><li>Chạm nút <b>☰</b> ở góc trên bên phải.</li><li>Chạm <b>Chốt tháng</b>. App mở sẵn tháng trước.</li><li>Việc 1: đối soát từng ví.</li><li>Việc 2: cập nhật giá tài sản đã lâu chưa cập nhật.</li><li>Việc 3: xem 4 ngăn.</li><li>Việc 4: đặt Kaizen.</li><li>Việc nào không làm được: chạm <b>Bỏ qua</b>, gõ lý do.</li><li>Đủ 4 việc: chạm <b>Khoá tháng …</b> ở cuối màn hình.</li></ol>
             <div class="hd-them">Cần sửa tháng đã khoá: <b>Mở khoá tháng này</b> + ghi lý do.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> "🔒 Đã khoá" và bảng ảnh chụp chỉ số.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="chot">Chốt tháng ›</button><button class="nut-nho" data-hd-mo="14">Tiếp: 14 · Định giá lại tài sản ›</button></div>
@@ -710,43 +713,98 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
         <details class="hd-gd" id="hdg-quy"><summary><span class="hd-ico">📈</span><span>Đầu mỗi quý<small>20 phút · bước 14–15</small></span><span class="hd-dem" data-hd-dem="quy"></span></summary>
           <details class="hd-buoc" id="hd-b14" data-buoc="14"><summary><span class="hd-so" data-hd-so="14">14</span><span>Định giá lại tài sản<small>Chồng hoặc vợ</small></span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Giá vàng, cổ phiếu, đất thay đổi. Không cập nhật thì tổng tài sản và tháp sai. Định giá lại <b>không</b> tính vào thu nhập.</p>
-            <ol><li>Tab <b>Tài sản</b> → banner "… chưa định giá" → <b>Xem</b> (hoặc chạm một tài sản).</li><li>Bấm <b>Định giá lại</b> → nhập giá hôm nay → <b>Lưu giá mới</b>.</li><li>Vàng tính theo chỉ: bấm <b>🏷 Cập nhật giá theo chỉ</b> → nhập giá 1 chỉ → app nhân ra tiền cho mọi khoản vàng, kể cả vàng cho mượn.</li></ol>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Vàng: chạm <b>🏷 Cập nhật giá theo chỉ</b>, gõ giá 1 chỉ hôm nay, chạm <b>Lưu giá mới</b>. Mọi khoản vàng tự đổi theo.</li><li>Tài sản khác, VD chứng khoán: chạm dòng tài sản đó.</li><li>Chạm <b>Định giá lại</b>.</li><li>Ô <b>Giá trị mới</b>: gõ giá trị hôm nay.</li><li>Chạm <b>Lưu giá mới</b>.</li><li>Làm lại cho từng tài sản khác.</li></ol>
             <div class="hd-them">📥 Cập nhật mọi thứ một lần: ☰ → <b>Nhập Excel</b> → tải file mẫu (đã có số hiện tại) → sửa giá, số dư → tải lên. Cho mượn tăng, giảm thì app hỏi tiền ra, về ví nào. Khoản không đổi được ghi "giữ giá".</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> giá mới ở đầu màn tài sản, lịch sử ghi "+… chưa thực hiện".</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="dinhgia">Xem tài sản cần định giá ›</button><button class="nut-nho" data-hd-mo="15">Tiếp: 15 · Xem tháp và chia tiền mới ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-b15" data-buoc="15"><summary><span class="hd-so" data-hd-so="15">15</span><span>Xem tháp và chia tiền mới</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Tiền để dành nên vào lớp đang thiếu để tháp cân, và tăng thu thụ động. App tính sẵn nên chia bao nhiêu vào đâu.</p>
-            <ol><li>Tab <b>Tài sản</b>: xem 5 tầng, % thật so với đích (viền đỏ = lệch nhiều).</li><li><b>Chia tiền mới vào tháp</b> → nhập số tiền sẵn sàng đầu tư.</li><li>App chia: giữ đủ 6 tháng chi trong ví → bù lớp thiếu → còn dư chia theo mục tiêu.</li><li>Mua thật xong bấm <b>Ghi mua</b> ở dòng đó.</li></ol>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Xem 5 tầng của tháp. Viền đỏ là đang lệch nhiều.</li><li>Chạm <b>Chia tiền mới vào tháp</b>.</li><li>Gõ số tiền đang sẵn sàng đầu tư. App chỉ ra nên bỏ vào lớp nào, bao nhiêu.</li><li>Đi mua thật.</li><li>Mua xong, chạm <b>Ghi mua</b> ở dòng đó, xem lại số, chạm <b>Lưu</b>.</li></ol>
             <div class="hd-them">Định mua nhà, bán đất, vay lớn? Dùng <b>Thử một quyết định lớn</b> cùng màn: xem trước tháp, nợ, quỹ khẩn cấp đổi ra sao.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> tháp sau khi chia gần đích hơn.</p>
             <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="chiatien">Chia tiền mới ›</button></div>
           </details>
         </details>
-        <details class="hd-gd" id="hdg-tra"><summary><span class="hd-ico">📚</span><span>Tra cứu khi cần<small>chuyển tiền, sửa xoá, danh mục, sao lưu, sự cố, từ ngữ</small></span></summary>
-          <details class="hd-buoc" id="hd-chuyen"><summary><span class="hd-so">•</span><span>Chuyển tiền, mua bán tài sản, vay, trả nợ</span></summary>
-            <p>＋ Ghi → tab <b>Chuyển &amp; tài sản</b> → chọn <b>Loại</b>. Những loại này không làm sai thu chi vì tiền chỉ đổi chỗ.</p>
-<table class="bang"><tr><th>Loại</th><th>Khi nào</th><th>Vào thu chi?</th></tr>
-<tr><td>Chuyển giữa ví</td><td>Rút ATM, chuyển vợ ↔ chồng</td><td>Không</td></tr>
-<tr><td>Mua tài sản</td><td>Mua vàng, cổ phiếu, đất</td><td>Không</td></tr>
-<tr><td>Bán tài sản</td><td>Bán ra (nhập cả giá trị còn lại)</td><td>Không</td></tr>
-<tr><td>Cho vay · Thu nợ về</td><td>Cho mượn · người ta trả</td><td>Không</td></tr>
-<tr><td>Vay</td><td>Vay ngân hàng, người thân</td><td>Không</td></tr>
-<tr><td>Trả nợ (gốc + lãi)</td><td>Trả góp</td><td>Chỉ tiền lãi</td></tr></table>
+        <details class="hd-gd" id="hdg-ts"><summary><span class="hd-ico">🥇</span><span>Bán, cho, mượn, mua tài sản<small>vàng, cổ phiếu, coin, đất · xem khi có việc</small></span></summary>
+          <p class="ghi-chu-nho" style="margin:0 0 8px">Mọi việc bắt đầu giống nhau: tab <b>Tài sản</b> → chạm tài sản. Tài sản bớt đi: <b>Bán, đưa đi</b>. Tài sản thêm vào: <b>Mua, nhận thêm</b>.</p>
+          <details class="hd-buoc" id="hd-ban"><summary><span class="hd-so">•</span><span>Bán vàng lấy tiền</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Bán vàng hoặc tài sản khác, tiền về ví.</p>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng vàng muốn bán, VD "Vàng vợ cầm".</li><li>Chạm <b>Bán, đưa đi</b>.</li><li>Chạm <b>Bán lấy tiền</b>.</li><li>Ô <b>Số chỉ</b>: gõ số chỉ bán. <b>Bán hết</b> thì gõ đúng số nằm trong ngoặc, VD thấy "có 2,5" thì gõ 2,5.</li><li>Ô <b>Tiền nhận về</b>: xoá số app điền sẵn, gõ số tiền thật cầm về, đã trừ phí.</li><li>Ô <b>Ngày</b>: chọn ngày bán.</li><li>Ô <b>Tiền về ví</b>: nhận tiền mặt thì chọn ví tiền mặt, chuyển khoản thì chọn ngân hàng.</li><li>Đọc khung màu xanh: số chỉ còn lại và tiền vào ví phải đúng.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>App hỏi "Dùng luôn không?". Chưa dùng thì chạm <b>Để trong ví</b>. Dùng luôn thì chạm <b>Chi vào việc khác</b>, <b>Mua tài sản khác</b> hoặc <b>Trả nợ</b>.</li></ol>
+            <div class="hd-them">Tiền bán <b>không tính vào thu</b>. Lãi, lỗ so với giá trong sổ được ghi riêng.</div>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> số chỉ và giá trị vàng giảm, ví tăng đúng số tiền nhận về.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-banck"><summary><span class="hd-so">•</span><span>Bán cổ phiếu, coin</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Tiền bán <b>đã rút về ngân hàng</b>. Tiền còn nằm ở sàn thì chưa ghi, vẫn tính trong giá trị của sàn.</p>
+            <ol><li>Rút tiền từ sàn về ngân hàng trước. Tiền về rồi mới ghi.</li><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng của sàn, VD "Chứng khoán VPS".</li><li>Chạm <b>Bán, đưa đi</b> → chạm <b>Bán lấy tiền</b>.</li><li>Ô <b>Tiền nhận về</b>: gõ số tiền đã về ngân hàng.</li><li>Mở app chứng khoán, xem trên sàn còn bao nhiêu. Gõ số đó vào ô <b>Giá trị còn lại</b>.</li><li>Bán sạch, rút hết: bỏ qua ô trên, chạm vào ô vuông <b>Đã bán hết</b>.</li><li>Ô <b>Tiền về ví</b>: chọn ngân hàng nhận tiền.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>Chưa dùng tiền đó thì chạm <b>Để trong ví</b>.</li></ol>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> giá trị ở sàn giảm, ví ngân hàng tăng.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-cho"><summary><span class="hd-so">•</span><span>Mừng cưới, cho, tặng bằng vàng nhà mình</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Lấy vàng đang có đem mừng, biếu.</p>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng vàng lấy đi mừng, VD "Vàng bố mẹ giữ".</li><li>Chạm <b>Bán, đưa đi</b>.</li><li>Chạm <b>Cho, tặng</b>.</li><li>Ô <b>Số chỉ</b>: gõ số chỉ mừng, VD 2. App tự điền giá trị món quà.</li><li>Ô <b>Khoản mục</b>: để <b>Đi đám</b> nếu là cưới hỏi. Việc khác thì chọn lại.</li><li>Ô <b>Ngày</b>: chọn ngày đưa.</li><li>Ô <b>Ghi chú</b>: gõ mừng ai.</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
+            <div class="hd-them">Món quà <b>tính vào chi</b>, ví không đổi.</div>
+            <div class="hd-them">Ra tiệm <b>mua vàng mới</b> để mừng thì ghi như khoản chi thường: ＋ Ghi → <b>Chi</b> → số tiền → <b>Đi đám</b>.</div>
+            <div class="hd-them">Lối khác: đang ghi Chi, ở ô <b>Trả từ ví</b> chọn <b>Lấy từ tài sản</b>, app chuyển sang màn này.</div>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> số chỉ giảm, báo cáo tháng thêm khoản Đi đám.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-muon"><summary><span class="hd-so">•</span><span>Cho mượn vàng, nhận lại vàng</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Người khác mượn vàng, hoặc đem trả.</p>
+            <ol><li>Cho mượn: chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng vàng đem cho mượn → chạm <b>Bán, đưa đi</b> → chạm <b>Cho mượn</b>.</li><li>Ô <b>Ai mượn</b>: chọn tên. Người mới thì chọn <b>＋ Người khác</b> rồi gõ tên.</li><li>Ô <b>Số chỉ</b>: gõ số chỉ cho mượn. Chạm <b>Lưu</b>.</li><li>Khi người ta trả: chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng đang cho mượn, VD "A Ngai mượn vàng" → chạm <b>Nhận lại vàng</b>.</li><li>Ô <b>Nhận về bằng</b>: trả vàng thì chọn nơi cất vàng. Trả tiền thì chọn <b>Tiền mặt, chuyển khoản</b>.</li><li>Ô <b>Số chỉ</b>: gõ số chỉ được trả. Trả bằng tiền thì gõ thêm số tiền và chọn ví.</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
+            <div class="hd-them">Không tính vào thu chi.</div>
+            <div class="hd-them">Cho vay <b>tiền</b>: xem mục "Cho người khác vay tiền".</div>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> số chỉ chuyển giữa khoản vàng và khoản cho mượn, của cải thật không đổi (trả bằng tiền thì có thể chênh theo giá).</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-muats"><summary><span class="hd-so">•</span><span>Mua thêm hoặc được tặng vàng</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Mua vàng, nạp thêm tiền vào sàn, hoặc được mừng, biếu vàng.</p>
+            <ol><li>Chạm <b>Tài sản</b> ở góc dưới bên phải màn hình.</li><li>Chạm dòng tài sản, VD "Vàng vợ cầm" hoặc "Chứng khoán VPS".</li><li>Chạm <b>Mua, nhận thêm</b>.</li><li>Bỏ tiền ra mua: chạm <b>Mua</b>. Người khác cho: chạm <b>Được tặng</b>.</li><li>Vàng: gõ <b>Số chỉ</b>. Cổ phiếu, coin không có ô này.</li><li>Gõ số tiền đã trả, hoặc giá trị được tặng.</li><li>Mua: ô <b>Trả từ ví</b> chọn ví đã trả. Được tặng: ô <b>Khoản mục</b> chọn loại thu.</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
+            <div class="hd-them">Tài sản chưa có trong danh sách: ở ô <b>Tài sản</b> chọn <b>＋ Tạo mới…</b>, gõ tên, chọn lớp, chạm <b>Lưu</b>, rồi làm tiếp.</div>
+            <div class="hd-them"><b>Mua</b>: ví giảm, không tính vào chi. <b>Được tặng</b>: ví không đổi, <b>tính vào thu</b>.</div>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> số chỉ và giá trị tài sản tăng.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-saits"><summary><span class="hd-so">•</span><span>Ghi nhầm khoản bán, cho, mượn, mua</span></summary>
+            <p class="hd-vi"><b>Khi nào:</b> Sai số chỉ, số tiền, ví hoặc ngày.</p>
+            <ol><li>Chạm <b>Sổ</b> ở thanh dưới.</li><li>Chạm khoản ghi nhầm.</li><li>Kéo xuống cuối, chạm <b>Xoá khoản này</b>.</li><li>Chạm lần nữa vào nút đó để xác nhận.</li><li>Chờ khoảng 6 giây.</li><li>Ghi lại khoản đó cho đúng, làm như lần đầu.</li></ol>
+            <div class="hd-them">App tự trả lại tiền, giá trị và số chỉ, không phải sửa tay.</div>
+            <div class="hd-them">App báo "Chọn từ ngày đó trở đi": tài sản đã có giá mới hơn ngày anh chọn, hãy chọn ngày muộn hơn.</div>
+            <p class="hd-xong">✅ <b>Xong khi thấy:</b> ví và số chỉ về như trước khi ghi nhầm.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="taisan">Mở Tài sản ›</button></div>
+          </details>
+        </details>
+        <details class="hd-gd" id="hdg-tra"><summary><span class="hd-ico">📚</span><span>Tra cứu khi cần<small>chuyển tiền, cho vay, trả nợ, sửa xoá, danh mục, sao lưu, sự cố, từ ngữ</small></span></summary>
+          <details class="hd-buoc" id="hd-chuyen"><summary><span class="hd-so">•</span><span>Chuyển tiền giữa hai ví, rút tiền ATM</span></summary>
+            <ol><li>Chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Chạm <b>Chuyển &amp; tài sản</b> ở hàng trên cùng.</li><li>Ô <b>Loại</b>: chọn <b>Chuyển giữa ví</b>.</li><li>Gõ số tiền.</li><li>Ô <b>Từ ví</b>: chọn ví tiền đi ra, VD Techcombank.</li><li>Ô <b>Đến ví</b>: chọn ví tiền đi vào, VD tiền mặt.</li><li>Chạm nút vàng <b>Lưu</b>.</li></ol>
+<p class="ghi-chu-nho">Vợ chuyển cho chồng, chồng chuyển cho vợ cũng ghi như vậy. Không tính vào thu chi. Phí chuyển ghi thêm một khoản Chi.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ghi">Mở màn Ghi ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-chovay"><summary><span class="hd-so">•</span><span>Cho người khác vay tiền, người ta trả tiền</span></summary>
+            <ol><li>Cho vay: chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Chạm <b>Chuyển &amp; tài sản</b> ở hàng trên cùng.</li><li>Ô <b>Loại</b>: chọn <b>Cho vay</b>.</li><li>Gõ số tiền cho vay.</li><li>Ô <b>Khoản cho vay</b>: chọn tên người vay. Người mới thì chọn <b>＋ Tạo mới…</b>, gõ tên, để trống giá trị, chạm <b>Lưu</b>.</li><li>Ô <b>Trả từ ví</b>: chọn ví đã đưa tiền. Chạm <b>Lưu</b>.</li><li>Khi người ta trả: làm lại từ đầu, nhưng ô <b>Loại</b> chọn <b>Thu nợ về</b>, ô <b>Tiền về ví</b> chọn ví nhận tiền.</li></ol>
+<p class="ghi-chu-nho">Không tính vào thu chi. Tiền lãi người ta trả thêm thì ghi một khoản <b>Thu</b> riêng.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ghi">Mở màn Ghi ›</button></div>
+          </details>
+          <details class="hd-buoc" id="hd-vay"><summary><span class="hd-so">•</span><span>Đi vay tiền, trả nợ</span></summary>
+            <ol><li>Vay: chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Chạm <b>Chuyển &amp; tài sản</b> ở hàng trên cùng.</li><li>Ô <b>Loại</b>: chọn <b>Vay</b>.</li><li>Gõ số tiền vay được.</li><li>Ô <b>Khoản nợ</b>: chọn tên khoản nợ. Khoản mới thì chọn <b>＋ Tạo mới…</b>, gõ tên, ô gốc còn nợ gõ 0, chạm <b>Lưu</b>.</li><li>Ô <b>Tiền về ví</b>: chọn ví nhận tiền. Chạm <b>Lưu</b>.</li><li>Trả nợ: làm lại từ đầu, nhưng ô <b>Loại</b> chọn <b>Trả nợ (gốc + lãi)</b>.</li><li>Ô <b>Trả gốc</b>: gõ tiền gốc. Ô <b>Trả lãi</b>: gõ tiền lãi. Xem trong tin nhắn ngân hàng.</li><li>Chọn đúng khoản nợ và ví đã trả. Chạm <b>Lưu</b>.</li></ol>
+<p class="ghi-chu-nho">Chỉ tiền lãi tính vào chi.</p>
+            <div class="hd-nut"><button class="nut-nho vien-vang" data-hd-lam="ghi">Mở màn Ghi ›</button></div>
           </details>
           <details class="hd-buoc" id="hd-sua"><summary><span class="hd-so">•</span><span>Sửa, xoá khoản đã ghi</span></summary>
-            <ol><li>Tab <b>Sổ</b> → chạm ngày trên lịch hoặc gõ ô tìm.</li><li>Chạm khoản → sửa → <b>Lưu</b>.</li><li>Xoá: <b>Xoá khoản này</b> bấm 2 lần; lỡ tay bấm <b>Hoàn tác</b> trong 5 giây.</li></ol>
-<p class="ghi-chu-nho">Vợ và chồng đều sửa, xoá được mọi khoản. Tháng đã khoá chỉ xem.</p>
+            <ol><li>Chạm <b>Sổ</b> ở thanh dưới.</li><li>Chạm ngày của khoản đó trên lịch. Hoặc gõ vào ô tìm, VD "ăn".</li><li>Chạm khoản cần sửa.</li><li>Sửa số tiền, khoản mục, ngày, ví hoặc ghi chú.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>Muốn xoá: kéo xuống cuối, chạm <b>Xoá khoản này</b> 2 lần. Lỡ tay thì chạm <b>Hoàn tác</b> trong 5 giây.</li></ol>
+<p class="ghi-chu-nho">Vợ và chồng đều sửa, xoá được mọi khoản. Khoản bán, cho, mượn, nhận vàng chỉ xoá rồi ghi lại. Tháng đã khoá chỉ xem.</p>
           </details>
           <details class="hd-buoc" id="hd-danhmuc"><summary><span class="hd-so">•</span><span>Thêm, sửa, xoá, sắp xếp danh mục</span></summary>
-            <ol><li>＋ Ghi → ô cuối <b>✎ Thêm, sửa danh mục</b> (hoặc ☰ → Cài đặt → Danh mục).</li><li><b>＋ Thêm danh mục</b>: chọn biểu tượng, tên, nhóm.</li><li><b>Sửa</b>: đổi tên, biểu tượng, nhóm · ↑ ↓ đổi thứ tự.</li><li>Chưa có khoản nào: <b>Xoá danh mục này</b>. Đã có khoản: tích <b>Ẩn</b>.</li></ol>
+            <ol><li>Chạm nút vàng <b>＋ Ghi</b> ở giữa thanh dưới.</li><li>Kéo tới ô cuối cùng, chạm <b>✎ Thêm, sửa danh mục</b>.</li><li>Thêm mới: chạm <b>＋ Thêm danh mục</b>, chọn hình, gõ tên, chọn nhóm, chạm <b>Lưu</b>.</li><li>Đổi tên, đổi hình: chạm <b>Sửa</b> ở dòng đó, sửa xong chạm <b>Lưu</b>.</li><li>Đổi thứ tự: chạm <b>↑</b> hoặc <b>↓</b>.</li><li>Bỏ đi: chạm <b>Sửa</b> → chạm <b>Xoá danh mục này</b>. Đã có khoản ghi thì không xoá được, chạm vào ô vuông <b>Ẩn</b> rồi <b>Lưu</b>.</li></ol>
 <p class="ghi-chu-nho">Nhóm quan trọng: thu <b>Thụ động</b> tính vào ngăn Thu nhập; chi <b>Phát triển bản thân</b>, <b>Sức khoẻ</b> tính là đầu tư bản thân. Vợ hoặc chồng sửa được.</p>
           </details>
           <details class="hd-buoc" id="hd-dinhky"><summary><span class="hd-so">•</span><span>Khoản định kỳ (lương, tiền nhà, học phí)</span></summary>
-            <ol><li>☰ → Cài đặt → <b>＋ Định kỳ</b>.</li><li>Tên, Thu/Chi, số tiền, danh mục, ví, ngày trong tháng → <b>Lưu</b>.</li></ol><p>Đến ngày, Nhà mình hỏi; bấm <b>Ghi</b> hoặc <b>Bỏ qua</b>. App không tự ghi.</p>
+            <ol><li>Chạm nút <b>☰</b> ở góc trên bên phải.</li><li>Chạm <b>Cài đặt</b>.</li><li>Kéo tới khối <b>Khoản định kỳ</b>, chạm <b>＋ Định kỳ</b>.</li><li>Ô <b>Tên</b>: gõ tên, VD "Lương chồng".</li><li>Ô <b>Loại</b>: chọn Thu hoặc Chi.</li><li>Gõ <b>Số tiền</b>, chọn <b>Danh mục</b> và <b>Ví</b>.</li><li>Ô <b>Ngày trong tháng</b>: chọn ngày hay nhận hoặc hay trả.</li><li>Chạm nút vàng <b>Lưu</b>.</li><li>Đến ngày đó, mở <b>Nhà mình</b>: app hỏi, chạm <b>Ghi</b> là xong, hoặc chạm <b>Bỏ qua</b>.</li></ol><p class="ghi-chu-nho">App không tự ghi khi chưa bấm.</p>
           </details>
           <details class="hd-buoc" id="hd-saoluu"><summary><span class="hd-so">•</span><span>Sao lưu, khôi phục, xuất Excel</span></summary>
-            <ul><li>App tự sao lưu 7 ngày một lần vào Google Drive, thư mục "Sao lưu Tài chính Gia đình".</li><li>☰ → <b>Sao lưu &amp; xuất</b> → <b>Sao lưu ngay</b> · <b>Tải bản sao lưu về máy</b> · <b>Tải bảng tính (.xlsx)</b>.</li><li>Khôi phục: bấm <b>Khôi phục</b> cạnh một bản → xác nhận 2 lần. Mã khoá giữ nguyên.</li></ul>
+            <ol><li>Chạm nút <b>☰</b> ở góc trên bên phải.</li><li>Chạm <b>Sao lưu &amp; xuất</b>.</li><li>Sao lưu: chạm <b>Sao lưu ngay</b>. Bản sao nằm trong Google Drive, thư mục "Sao lưu Tài chính Gia đình".</li><li>Lấy file Excel: chạm <b>Tải bảng tính (.xlsx)</b>.</li><li>Lấy lại dữ liệu cũ: chạm <b>Khôi phục</b> cạnh một bản, đọc cảnh báo, chạm thêm lần nữa để xác nhận.</li></ol>
+<p class="ghi-chu-nho">Không cần nhớ sao lưu: app tự làm 7 ngày một lần.</p>
           </details>
           <details class="hd-buoc" id="hd-quyen"><summary><span class="hd-so">•</span><span>Ai làm được gì</span></summary>
             <table class="bang"><tr><th>Việc</th><th>Chồng</th><th>Vợ</th></tr>
@@ -763,15 +821,17 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
 <tr><td><b>"Chưa đồng bộ n khoản"</b></td><td>Có mạng lại thì bấm <b>Thử lại</b>. Đừng ghi lại lần nữa.</td></tr>
 <tr><td><b>Không thấy khoản người kia vừa ghi</b></td><td>Bấm ⟳ góc trên.</td></tr>
 <tr><td><b>"Tháng … đã khoá"</b></td><td>☰ → Chốt tháng → <b>Mở khoá</b>.</td></tr>
+<tr><td><b>App hỏi lại mã khoá</b></td><td>Nhập mã khoá là vào tiếp, khoản đang ghi dở vẫn còn. Luôn mở từ một biểu tượng trên màn hình chính.</td></tr>
+<tr><td><b>Các ô khoản mục viền vàng</b></td><td>Chưa chọn khoản mục: chạm một ô rồi <b>Lưu</b>.</td></tr>
 <tr><td><b>Mua vàng sao không vào chi?</b></td><td>Mua tài sản là đổi tiền thành tài sản, không phải tiêu.</td></tr>
 <tr><td><b>"Không kết nối được máy chủ"</b></td><td>Kiểm tra mạng. Vẫn lỗi: Apps Script → Quản lý triển khai, xem quyền "Bất kỳ ai".</td></tr></table>
           </details>
           <details class="hd-buoc" id="hd-tu"><summary><span class="hd-so">•</span><span>Từ ngữ trong app</span></summary>
             <table class="bang">
-<tr><td><b>Ví</b></td><td>Mọi nơi giữ tiền: tiền mặt, ngân hàng, chứng khoán, ví điện tử, tiết kiệm.</td></tr>
+<tr><td><b>Ví</b></td><td>Mọi nơi giữ tiền: tiền mặt, ngân hàng, ví điện tử, tiết kiệm. Chứng khoán là tài sản lớp 4.</td></tr>
 <tr><td><b>Để dành</b></td><td>Thu − chi trong kỳ.</td></tr>
 <tr><td><b>Của cải thật</b></td><td>Tiền trong ví + tài sản − nợ.</td></tr>
-<tr><td><b>Phải thu</b></td><td>Tiền mình cho người khác vay.</td></tr>
+<tr><td><b>Phải thu</b></td><td>Tiền, vàng mình cho người khác mượn.</td></tr>
 <tr><td><b>Thu thụ động</b></td><td>Tiền tự về: lãi, cổ tức, cho thuê.</td></tr>
 <tr><td><b>Quỹ khẩn cấp</b></td><td>Tiền trong ví đủ sống bao nhiêu tháng nếu mất thu nhập.</td></tr>
 <tr><td><b>Đối soát</b></td><td>So số dư trong sổ với tiền thật.</td></tr>
@@ -809,7 +869,6 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
   <div id="s6-goi-y" class="goi-y an"></div>
   <div class="truong an" id="s6-ts-o"><label for="s6-ts" id="s6-ts-nhan">Tài sản</label><select id="s6-ts"></select></div>
   <div class="truong an" id="s6-no-o"><label for="s6-no">Khoản nợ</label><select id="s6-no"></select></div>
-  <div class="truong an" id="s6-con-lai-o"><label for="s6-con-lai">Giá trị còn lại của tài sản sau khi bán</label><input id="s6-con-lai" inputmode="numeric"></div>
   <div class="hai-cot">
     <div class="truong"><label for="s6-ngay">Ngày</label><input id="s6-ngay" type="date"></div>
     <div class="truong" id="s6-vi-o"><label for="s6-vi" id="s6-vi-nhan">Ví</label><select id="s6-vi"></select></div>
@@ -1291,7 +1350,7 @@ async function moiVo(el) {
 /* ── Form ví (ST8) ── */
 let hopLuu = null, hopPhu = null;
 function moHop(tieuDe, than, onLuu, phu, nhanLuu) {
-  $('toast').classList.remove('hien');
+  $('toast').classList.remove('hien'); $('hop-than').onclick = null;
   $('hop-tieu-de').textContent = tieuDe; $('hop-than').innerHTML = than; $('hop-loi').textContent = '';
   hopLuu = onLuu; hopPhu = phu || null;
   $('hop-luu').classList.toggle('an', !onLuu); $('hop-luu').classList.remove('xac-nhan'); $('hop-luu').textContent = nhanLuu || 'Lưu';
@@ -1397,6 +1456,7 @@ function tuyChonVi(chon) { return ds('Vi').filter(v => v.trang_thai !== 'DA_DONG
 function moS6(g, dien) {
   if (!soSanSang()) { toast('Thiết lập sổ xong rồi mới ghi được'); return diToi('s2'); }
   if (!ds('Vi').length) return toast('Chưa có ví nào');
+  if (!g && dien && (dien.loai === 'MUA_TS' || dien.loai === 'BAN_TS')) return moDua(dien.loai === 'MUA_TS' ? 'MUA' : 'BAN', dien);
   $('toast').classList.remove('hien');
   S6.sua = g || null; S6.dm = g ? g.danh_muc : null;
   const khoa = !!(g && kyDaKhoa(g.ngay));
@@ -1404,9 +1464,10 @@ function moS6(g, dien) {
   const l = g ? g.loai : 'CHI';
   S6.tab = l === 'CHI' ? 'CHI' : l === 'THU' ? 'THU' : 'KHAC';
   S6.loai = S6.tab === 'KHAC' ? l : 'CHUYEN_VI';
-  $('s6-tieu-de').textContent = g ? (S6.chiXem ? 'Khoản của ' + tenNguoi(g.nguoi_ghi) : 'Sửa khoản') : 'Ghi khoản';
+  const gan = !!(g && !khoa && !S6.chiXem && (g.loai === 'BAN_TS' || nhomDua(g))); if (gan) S6.chiXem = true;   // gắn với tài sản: chỉ xoá rồi ghi lại
+  $('s6-tieu-de').textContent = gan ? 'Xem khoản' : g ? (S6.chiXem ? 'Khoản của ' + tenNguoi(g.nguoi_ghi) : 'Sửa khoản') : 'Ghi khoản';
   ganTien($('s6-tien'), g ? so(g.so_tien) : 0);
-  $('s6-goc').value = ''; $('s6-lai').value = ''; $('s6-con-lai').value = '';
+  $('s6-goc').value = ''; $('s6-lai').value = '';
   $('s6-ngay').value = g ? g.ngay : homNay(); $('s6-ngay').min = (KHO.so && KHO.so.ngay_bat_dau) || '';
   const viChon = g ? (g.vi_di || g.vi_den) : viGanNhat();
   $('s6-vi').innerHTML = tuyChonVi(viChon); $('s6-vi').value = viChon;
@@ -1415,13 +1476,14 @@ function moS6(g, dien) {
   $('s6-ghi-chu').value = g ? (g.ghi_chu || '') : '';
   $('s6-nguoi').value = g ? (g.nguoi || toi()) : toi();
   $('s6-loi').textContent = ''; $('s6-dm').classList.remove('thieu'); $('s6').querySelector('.tam').scrollTop = 0;
-  $('s6-xoa').classList.toggle('an', !g || S6.chiXem); $('s6-xoa').classList.remove('xac-nhan'); $('s6-xoa').textContent = 'Xoá khoản này';
+  $('s6-xoa').classList.toggle('an', !g || (S6.chiXem && !gan)); $('s6-xoa').classList.remove('xac-nhan'); $('s6-xoa').textContent = 'Xoá khoản này';
   $('s6-luu').classList.toggle('an', S6.chiXem);
   $('s6-chi-xem').classList.toggle('an', !S6.chiXem);
-  $('s6-chi-xem').textContent = !S6.chiXem ? '' : khoa ? '🔒 ' + chuThang(g.ngay.slice(0, 7)) + ' đã khoá, chỉ xem được. Mở khoá ở Chốt tháng.' : 'Khoản này do ' + tenNguoi(g.nguoi_ghi) + ' ghi, chỉ xem được.';
+  $('s6-chi-xem').textContent = !S6.chiXem ? '' : gan ? 'Khoản này gắn với tài sản. Ghi sai thì xoá rồi ghi lại: tiền, tài sản và số lượng tự trở về như cũ.' : khoa ? '🔒 ' + chuThang(g.ngay.slice(0, 7)) + ' đã khoá, chỉ xem được. Mở khoá ở Chốt tháng.' : 'Khoản này do ' + tenNguoi(g.nguoi_ghi) + ' ghi, chỉ xem được.';
   $$('#s6 input, #s6 select').forEach(x => x.disabled = S6.chiXem);
   if (!g && dien) { if (dien.tab) S6.tab = dien.tab; if (dien.loai) S6.loai = dien.loai; if (dien.dm) S6.dm = dien.dm; }
   veS6();
+  $('s6-vi-o').classList.toggle('an', !!(g && laCap(g)));
   if (g) { $('s6-ts').value = g.tai_san || $('s6-ts').value; $('s6-no').value = g.khoan_no || $('s6-no').value; }
   if (!g && dien) {
     if (dien.tien) ganTien($('s6-tien'), dien.tien);
@@ -1430,7 +1492,8 @@ function moS6(g, dien) {
     if (dien.ts) $('s6-ts').value = dien.ts;
     if (dien.no) $('s6-no').value = dien.no;
     if (dien.ghi_chu) $('s6-ghi-chu').value = dien.ghi_chu;
-    if (S6.loai === 'BAN_TS') capNhatConLai();
+    if (dien.goc) ganTien($('s6-goc'), dien.goc);
+    if (dien.nguoi) $('s6-nguoi').value = dien.nguoi;
   }
   $('s6').classList.remove('an');
   if (!g) setTimeout(() => $('s6-tien').focus(), 50);
@@ -1440,8 +1503,8 @@ function veS6() {
   const t = S6.tab, laKhac = t === 'KHAC', sua = S6.sua;
   $$('#s6-tab button').forEach(b => { b.classList.toggle('dang-chon', b.dataset.tab === t); b.disabled = S6.chiXem || (!!sua && b.dataset.tab !== t); });
   // Loại (Chuyển & tài sản)
-  const loaiCo = sua ? [sua.loai] : LOAI_KHAC.filter(l => l !== 'BAN_TS' || laQT());
-  $('s6-loai').innerHTML = loaiCo.map(l => '<option value="' + l + '"' + (l === S6.loai ? ' selected' : '') + '>' + LOAI_TEN[l] + '</option>').join('');
+  const loaiCo = sua ? [sua.loai] : LOAI_KHAC.filter(l => !['MUA_TS', 'BAN_TS'].includes(l) || laQT());
+  $('s6-loai').innerHTML = loaiCo.map(l => '<option value="' + l + '"' + (l === S6.loai ? ' selected' : '') + '>' + (sua ? LOAI_TEN[l] : { MUA_TS: 'Mua tài sản, được tặng', BAN_TS: 'Bán, cho đi tài sản' }[l] || LOAI_TEN[l]) + '</option>').join('');
   $('s6-loai-o').classList.toggle('an', !laKhac);
   const L = laKhac ? S6.loai : t;
   // Danh mục
@@ -1463,16 +1526,16 @@ function veS6() {
   const canNo = ['VAY', 'TRA_NO', 'TRA_GOC', 'TRA_LAI'].includes(L);
   $('s6-no-o').classList.toggle('an', !canNo);
   if (canNo) { const nos = ds('KhoanNo'); $('s6-no').innerHTML = (nos.length ? nos.map(n => '<option value="' + esc(n.ma) + '">' + esc(n.ten) + ' · còn ' + fmtGon(gocNo(n)) + '</option>').join('') : '<option value="">(chưa có)</option>') + (laQT() && !sua ? '<option value="__moi">＋ Tạo mới…</option>' : ''); }
-  $('s6-con-lai-o').classList.toggle('an', L !== 'BAN_TS');
   // Ví
   $('s6-vi2-o').classList.toggle('an', L !== 'CHUYEN_VI');
   $('s6-vi-nhan').textContent = L === 'CHUYEN_VI' ? 'Từ ví' : (VAO[L] || L === 'THU' ? 'Tiền về ví' : 'Trả từ ví');
+  const oTS = $('s6-vi').querySelector('[value="__ts"]'), canO = L === 'CHI' && !sua && laQT() && tsDangCo().length;
+  if (oTS && !canO) oTS.remove(); else if (!oTS && canO) $('s6-vi').insertAdjacentHTML('beforeend', '<option value="__ts">🥇 Lấy từ tài sản (vàng…)</option>');
   // Gợi ý theo loại (R35)
   const goiY = { MUA_TS: 'Mua tài sản không tính vào chi: tiền đổi thành tài sản.', BAN_TS: 'Bán tài sản không tính vào thu. Phần lãi/lỗ ghi riêng.',
     CHO_VAY: 'Cho vay không tính vào chi: thành khoản phải thu.', THU_NO: 'Thu nợ về không tính vào thu.', VAY: 'Tiền vay không tính vào thu: thành khoản nợ.',
     TRA_NO: 'Chỉ phần lãi tính vào chi. Phần gốc làm giảm nợ.', CHUYEN_VI: 'Chuyển giữa ví (kể cả vợ ↔ chồng) không tính vào thu chi.' }[L];
   $('s6-goi-y').classList.toggle('an', !goiY || !laKhac); $('s6-goi-y').textContent = goiY || '';
-  if (L === 'BAN_TS') capNhatConLai();
 }
 function veLuoiDM() {
   const t = S6.tab === 'THU' ? 'THU' : 'CHI';
@@ -1480,14 +1543,10 @@ function veLuoiDM() {
   $('s6-dm').innerHTML = S6.tab === 'KHAC' ? '' : dms.map(d => '<button type="button" data-dm="' + esc(d.ma) + '"' + (S6.dm === d.ma ? ' class="dang-chon"' : '') + '><span class="bt">' + esc(d.bieu_tuong || '•') + '</span>' + esc(d.ten) + '</button>').join('') +
     (laQT() && !S6.chiXem ? '<button type="button" class="o-sua-dm" data-ql-dm="' + t + '"><span class="bt">✎</span>Thêm, sửa danh mục</button>' : '');
 }
-function capNhatConLai() {
-  const ts = ds('TaiSan').find(x => x.ma === $('s6-ts').value); if (!ts) return;
-  ganTien($('s6-con-lai'), Math.max(0, giaTriTS(ts, $('s6-ngay').value || homNay()) - docTien($('s6-tien'))));
-}
 function chonDanhMuc(ma) {
   const d = ds('DanhMuc').find(x => x.ma === ma); if (!d) return;
   // R14: danh mục chuyển đổi → tự đổi loại
-  if (d.loai_mac_dinh === 'MUA_TS') { S6.tab = 'KHAC'; S6.loai = 'MUA_TS'; S6.dm = null; veS6(); toast('Đây là mua tài sản, không tính vào chi. Chọn tài sản bên dưới'); return; }
+  if (d.loai_mac_dinh === 'MUA_TS') return sangDua('MUA', d.ten);
   if (d.loai_mac_dinh === 'TRA_LAI') { const t = docTien($('s6-tien')); S6.tab = 'KHAC'; S6.loai = 'TRA_NO'; S6.dm = null; veS6(); if (t) ganTien($('s6-lai'), t); toast('Lãi vay ghi ở "Trả nợ", phần lãi tính vào chi'); return; }
   S6.dm = ma;                                                       // chỉ đổi ô được chọn, không vẽ lại cả lưới dưới ngón tay
   $$('#s6-dm [data-dm]').forEach(b => b.classList.toggle('dang-chon', b.dataset.dm === ma));
@@ -1527,12 +1586,7 @@ async function luuS6() {
       if (['MUA_TS', 'BAN_TS', 'CHO_VAY', 'THU_NO'].includes(L)) rec.tai_san = ts;
       if (['VAY', 'TRA_GOC', 'TRA_LAI'].includes(L)) rec.khoan_no = no;
       if (L === 'TRA_LAI') rec.danh_muc = S6.sua.danh_muc;
-      const r = await luu('GiaoDich', rec);
-      if (L === 'BAN_TS' && !S6.sua) {          // R40: định giá "sau bán", lãi/lỗ ghi ở ghi chú định giá
-        const tsR = ds('TaiSan').find(x => x.ma === ts), truoc = giaTriTS(tsR, ngay) , conLai = docTien($('s6-con-lai'));
-        await luu('DinhGia', { ma: 'db_' + r.banGhi.ma, tai_san: ts, ngay, gia_tri: conLai, nguon: 'SAU_BAN',
-          ghi_chu: 'Bán ' + fmtDu(tien) + ' · lãi/lỗ đã thực hiện ' + fmtDu(tien - (truoc - conLai)) });
-      }
+      await luu('GiaoDich', rec);
     }
     luuMay('vi_gan_nhat_' + toi(), vi);
     const viR = ds('Vi').find(x => x.ma === vi), sd = viR ? soDuVi(viR) : 0;
@@ -1550,20 +1604,172 @@ function xoaS6() {
   const b = $('s6-xoa');
   if (!b.classList.contains('xac-nhan')) { b.classList.add('xac-nhan'); b.textContent = 'Bấm lần nữa để xoá'; return; }
   const g = S6.sua; if (!g) return;
-  const lienQuan = ds('GiaoDich').filter(x => x.ma === g.ma);
-  lienQuan.forEach(x => x._anTam = true);
-  const dg = ds('DinhGia').find(d => d.ma === 'db_' + g.ma); if (dg) dg._anTam = true;
+  const nh = nhomDua(g), lienQuan = ds('GiaoDich').filter(x => x.ma === g.ma || (nh && x.ma_nhom === g.ma_nhom));
+  const dgs = ds('DinhGia').filter(d => lienQuan.some(x => d.ma === 'db_' + x.ma));
+  if (lienQuan.concat(dgs).some(x => kyDaKhoa(x.ngay))) return toast('Tháng đã khoá. Mở khoá ở Chốt tháng rồi xoá');
+  const tatCa = lienQuan.concat(dgs), sau = [];
+  // Đã định giá hay bán tiếp sau khoản này: mốc giá đó không tự đổi khi xoá, cần bù lại
+  if (nh) lienQuan.forEach(x => { const t = x.tai_san && ds('TaiSan').find(y => y.ma === x.tai_san); if (!t) return;
+    const m = ds('DinhGia').filter(d => d.tai_san === t.ma && !dgs.includes(d) && (d.ngay > x.ngay || (d.ngay === x.ngay && String(d.luc_tao) > String(x.luc_tao)))).length;
+    sau.push({ ma: t.ma, dau: DAU_SL[x.loai] || 0, tien: so(x.so_tien), coMocSau: !!m }); });
+  tatCa.forEach(x => x._anTam = true);
   dongS6(); veTatCa();
   let huy = false;
-  toast('Đã xoá khoản ' + fmtDu(g.so_tien), { chu: 'Hoàn tác', lam: () => { huy = true; lienQuan.forEach(x => delete x._anTam); if (dg) delete dg._anTam; veTatCa(); } });
+  toast('Đã xoá khoản ' + fmtDu(g.so_tien), { chu: 'Hoàn tác', lam: () => { huy = true; tatCa.forEach(x => { delete x._anTam; }); veTatCa(); } });
   setTimeout(async () => {
     if (huy) return;
     try {
-      for (const x of lienQuan) { delete x._anTam; await luu('GiaoDich', Object.assign({}, x, { da_xoa: true })); }
-      if (dg) { delete dg._anTam; await luu('DinhGia', Object.assign({}, dg, { da_xoa: true })); }
+      tatCa.forEach(x => { delete x._anTam; });
+      for (const x of lienQuan) await luu('GiaoDich', Object.assign({}, x, { da_xoa: true }));
+      for (const d of dgs) await luu('DinhGia', Object.assign({}, d, { da_xoa: true }));
+      for (const x of sau) {
+        const t = ds('TaiSan').find(y => y.ma === x.ma), cu = soLuong(t), moi = tron4(cu - x.dau * nh.sl), gt = giaTriTS(t);
+        if (nh.sl) await luu('TaiSan', Object.assign({}, t, { so_luong: moi ? String(moi) : '0' }));
+        if (x.coMocSau) await luu('DinhGia', { tai_san: x.ma, ngay: homNay(), gia_tri: Math.max(0, nh.sl && cu > 0 && gt > 0 ? Math.round(gt * moi / cu) : gt - x.dau * x.tien), nguon: 'DINH_GIA_LAI', ghi_chu: 'Bù lại do xoá khoản ' + fmtDu(x.tien) });
+      }
     } catch (e) { toast('Chưa xoá được: ' + e.message); }
     veTatCa();
   }, 5200);
+}
+
+/* ═════════ Bán / đưa đi · Mua / nhận thêm (một màn, tự ghi đủ các dòng) ═════════
+   ma_nhom = <kiểu>_<mã>_sl<số lượng>. Khoản không có tiền thật (cho, mượn, tặng, nhận lại) ghi thành cặp vào–ra cùng một ví nên ví đứng yên. */
+const KIEU_DUA = {
+  BAN: { ten: 'Bán lấy tiền', nh: 'ban' }, CHO: { ten: 'Cho, tặng', nh: 'cho', phu: 'BAN_TS', chu: 'Cho, tặng' }, MUON: { ten: 'Cho mượn', nh: 'muon', phu: 'BAN_TS', chu: 'Cho mượn' },
+  MUA: { ten: 'Mua', nh: 'mua' }, NHAN: { ten: 'Được tặng', nh: 'nhan', phu: 'MUA_TS', chu: 'Được tặng' }, TRA: { ten: 'Nhận lại', nh: 'tra', phu: 'MUA_TS', chu: 'Nhận lại' } };
+const DAU_SL = { MUA_TS: 1, CHO_VAY: 1, BAN_TS: -1, THU_NO: -1 };
+const DUA = { kieu: 'BAN', tuTien: true, tuCon: true, nguoi: null };
+const tron4 = x => Math.round(x * 1e4) / 1e4, slVN = x => x.toLocaleString('vi-VN', { maximumFractionDigits: 4 });
+function nhomDua(g) { const m = /^(ban|cho|muon|mua|nhan|tra)_.+_sl([\d.]+)$/.exec(String(g.ma_nhom || '')); return m ? { nh: m[1], sl: Number(m[2]) || 0 } : null; }
+function capCua(g) { return ds('GiaoDich').find(x => x.ma_nhom === g.ma_nhom && x.ma !== g.ma); }
+function laCap(g) { const n = nhomDua(g); return !!(n && ['cho', 'muon', 'nhan', 'tra'].includes(n.nh) && capCua(g)); }
+function laDongPhu(g) { const n = nhomDua(g); return !!(n && Object.values(KIEU_DUA).some(k => k.nh === n.nh && k.phu === g.loai) && capCua(g)); }   // nửa kia đã hiện, không liệt kê hai lần
+function tsDangCo() { return ds('TaiSan').filter(t => t.kieu !== 'PHAI_THU' && so(t.lop) >= 2 && giaTriTS(t) > 0); }
+function sangDua(kieu, tenDM) {
+  const d = { dm: S6.tab === 'CHI' ? S6.dm : null, tien: docTien($('s6-tien')), ngay: $('s6-ngay').value, ghi_chu: $('s6-ghi-chu').value.trim(), nguoi: $('s6-nguoi').value, vi: $('s6-vi').value };
+  if (d.vi === '__ts') d.vi = viGanNhat();
+  if (tenDM) { const L = ds('TaiSan').filter(x => x.kieu !== 'PHAI_THU' && x.ten.toLowerCase().includes(tenDM.toLowerCase())), t = L.find(x => soLuong(x) > 0) || L[0]; if (t) d.ts = t.ma; }
+  dongS6(); moDua(kieu, d);
+}
+function moDua(kieu, d) {
+  d = d || {}; DUA.kieu = kieu; DUA.tuTien = !d.tien; DUA.tuCon = true; DUA.nguoi = d.nguoi || toi(); DUA.khoaTS = d.ts || '';
+  const vao = kieu === 'MUA' || kieu === 'NHAN', tra = kieu === 'TRA';
+  const tss = tra ? ds('TaiSan').filter(t => t.kieu === 'PHAI_THU' && soLuong(t) > 0) : vao ? ds('TaiSan').filter(t => t.kieu !== 'PHAI_THU' && so(t.lop) >= 2) : tsDangCo();
+  if (!tss.length && !vao) return toast('Chưa có tài sản nào còn giá trị');
+  const ts = tss.find(t => t.ma === d.ts) || (kieu === 'CHO' && tss.find(t => soLuong(t) > 0)) || tss[0], hn = homNay();
+  const o = (id, nhan, html, phu) => '<div class="truong" id="du-o-' + id + '"><label for="du-' + id + '" id="du-n-' + id + '">' + nhan + '</label>' + html + (phu || '') + '</div>';
+  moHop(tra ? 'Nhận lại' : vao ? 'Mua, nhận thêm' : 'Bán, đưa đi',
+    '<div class="the-chon' + (tra ? ' an' : '') + '" id="du-kieu">' + (vao ? ['MUA', 'NHAN'] : tra ? ['TRA'] : ['BAN', 'CHO', 'MUON']).map(k => '<button type="button" data-k="' + k + '">' + KIEU_DUA[k].ten + '</button>').join('') + '</div>' +
+    o('ts', 'Tài sản', '<select id="du-ts">' + tss.map(t => '<option value="' + esc(t.ma) + '">' + esc(t.ten) + ' · ' + (soLuong(t) > 0 ? slVN(soLuong(t)) + ' ' + esc(donVi(t)) : fmtGon(giaTriTS(t))) + '</option>').join('') + (vao ? '<option value="__moi">＋ Tạo mới…</option>' : '') + '</select>') +
+    o('ai', 'Ai mượn', '<select id="du-ai"></select>') + o('ten', 'Tên người mượn', '<input id="du-ten" maxlength="40" placeholder="VD: Anh Ngai">') +
+    o('ve', 'Nhận về bằng', '<select id="du-ve"></select>') +
+    '<div class="hai-cot">' + o('sl', 'Số lượng', '<input id="du-sl" inputmode="decimal" autocomplete="off" placeholder="VD: 2">') + o('tien', 'Số tiền', '<input id="du-tien" class="so" inputmode="numeric" autocomplete="off" placeholder="0">') + '</div>' +
+    '<label class="hop-kiem" id="du-o-het"><input type="checkbox" id="du-het"> Đã bán hết</label>' +
+    o('con', 'Giá trị còn lại', '<input id="du-con" class="so" inputmode="numeric">') +
+    o('dm', 'Khoản mục', '<select id="du-dm"></select>') +
+    '<div class="hai-cot">' + o('ngay', 'Ngày', '<input id="du-ngay" type="date" max="' + hn + '" min="' + esc((KHO.so && KHO.so.ngay_bat_dau) || '') + '" value="' + esc(d.ngay && d.ngay <= hn ? d.ngay : hn) + '">') + o('vi', 'Tiền về ví', '<select id="du-vi">' + tuyChonVi(d.vi || viGanNhat()) + '</select>') + '</div>' +
+    o('gc', 'Ghi chú', '<input id="du-gc" maxlength="200" placeholder="Không bắt buộc" value="' + esc(d.ghi_chu || '') + '">') +
+    '<div class="goi-y" id="du-tom" style="margin-bottom:12px"></div>', luuDua);
+  if (ts) $('du-ts').value = ts.ma; else $('du-ts').insertAdjacentHTML('afterbegin', '<option value="" selected>Chọn…</option>');
+  [$('du-tien'), $('du-con')].forEach(boDinhDangTien); if (d.tien) ganTien($('du-tien'), d.tien);
+  DUA.dm = d.dm || '';
+  $('du-kieu').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; DUA.kieu = b.dataset.k; DUA.dm = ''; veDua(true); };
+  $('du-ts').onchange = () => { if ($('du-ts').value === '__moi') { const g = { tien: DUA.tuTien ? 0 : docTien($('du-tien')), ngay: $('du-ngay').value, vi: $('du-vi').value, ghi_chu: $('du-gc').value, nguoi: DUA.nguoi }, k = DUA.kieu; return moFormTS(null, 'THUONG', ma => moDua(k, Object.assign(g, { ts: ma }))); } $('du-sl').value = ''; DUA.tuTien = DUA.tuCon = true; $('du-tien').value = ''; veDua(true); };
+  $('du-tien').addEventListener('input', () => { DUA.tuTien = !docTien($('du-tien')); veDua(); });
+  $('du-con').addEventListener('input', () => { DUA.tuCon = $('du-con').value === ''; veDua(); });
+  ['du-sl', 'du-ten'].forEach(i => $(i).addEventListener('input', () => veDua()));
+  ['du-het', 'du-ai', 'du-ngay', 'du-vi', 'du-dm'].forEach(i => $(i).addEventListener('change', () => veDua()));
+  $('du-ve').addEventListener('change', () => { DUA.tuTien = true; veDua(); });
+  veDua(true);
+}
+// Đọc form ra một phép tính duy nhất, dùng cho cả dòng tóm tắt lẫn lúc lưu
+function tinhDua() {
+  const k = DUA.kieu, t = ds('TaiSan').find(x => x.ma === $('du-ts').value), ngay = $('du-ngay').value || homNay(); if (!t) return { k, ngay };
+  const co = giaTriTS(t, ngay), slCo = co > 0 ? soLuong(t) : 0, dv = String(t.don_vi || '').trim(), ra = !(k === 'MUA' || k === 'NHAN');
+  const coSL = ra ? slCo > 0 : !!dv, sl = coSL ? soLuong({ so_luong: $('du-sl').value.replace(/[^\d.,]/g, '') }) : 0;
+  const bangTien = k === 'TRA' && $('du-ve').value === '__tien', gia = slCo > 0 ? co / slCo : 0, theoGia = Math.round(gia * sl);
+  const goc = ra && coSL ? (sl >= slCo ? co : theoGia) : 0;                 // phần giá trị trong sổ rời đi
+  const khoaTien = k === 'MUON' || (k === 'TRA' && !bangTien);
+  const tien = khoaTien ? goc : DUA.tuTien ? theoGia : docTien($('du-tien'));
+  const het = !coSL && k === 'BAN' && $('du-het').checked;
+  const con = !ra ? co + tien : coSL ? co - goc : het ? 0 : (k === 'BAN' && !DUA.tuCon) ? docTien($('du-con')) : Math.max(0, co - tien);
+  return { k, t, ngay, co, slCo, dv: dv || 'đơn vị', ra, coSL, sl, slMoi: tron4(ra ? slCo - sl : slCo + sl), tien, khoaTien, bangTien, het, con, lai: ra ? tien - (co - con) : 0 };
+}
+function veDua(moi) {
+  const k = DUA.kieu; $$('#du-kieu [data-k]').forEach(b => b.classList.toggle('dang-chon', b.dataset.k === k));
+  const t = ds('TaiSan').find(x => x.ma === $('du-ts').value), an = (id, a) => $('du-o-' + id).classList.toggle('an', !!a);
+  const mBtn = $('du-kieu').querySelector('[data-k="MUON"]'); if (mBtn) { mBtn.classList.toggle('an', !(t && soLuong(t) > 0)); if (k === 'MUON' && !(t && soLuong(t) > 0)) { DUA.kieu = 'BAN'; return veDua(true); } }
+  if (moi) {
+    const cungDV = x => soLuong(x) > 0 && donVi(x) === (t ? donVi(t) : '');
+    $('du-ai').innerHTML = ds('TaiSan').filter(x => x.kieu === 'PHAI_THU' && cungDV(x)).map(x => '<option value="' + esc(x.ma) + '">' + esc(x.ten) + '</option>').join('') + '<option value="__moi">＋ Người khác</option>';
+    const cu = $('du-ve').value;
+    $('du-ve').innerHTML = ds('TaiSan').filter(x => x.kieu !== 'PHAI_THU' && String(x.don_vi || '').trim() && t && donVi(x) === donVi(t)).map(x => '<option value="' + esc(x.ma) + '">' + esc(x.ten) + '</option>').join('') + '<option value="__tien">Tiền mặt, chuyển khoản</option>'; if (cu) $('du-ve').value = cu;
+    if (k === 'CHO' || k === 'NHAN') { const n = k === 'CHO' ? 'CHI' : 'THU', L = ds('DanhMuc').filter(d => d.nhom === n && !laDung(d.an) && (!d.loai_mac_dinh || d.loai_mac_dinh === n)).sort((a, b) => so(a.thu_tu) - so(b.thu_tu));
+      $('du-dm').innerHTML = L.map(d => '<option value="' + esc(d.ma) + '">' + esc((d.bieu_tuong || '') + ' ' + d.ten) + '</option>').join('');
+      const md = L.find(d => d.ma === DUA.dm) || L.find(d => (k === 'CHO' ? /đám|mừng|hiếu hỉ/i : /quà|được tặng|biếu/i).test(d.ten)) || L.find(d => /tạm thời/i.test(d.ten)); if (md) $('du-dm').value = md.ma; }
+  }
+  const x = tinhDua(), hop = $('du-tom');
+  an('ai', k !== 'MUON'); an('ten', k !== 'MUON' || $('du-ai').value !== '__moi'); an('ve', k !== 'TRA'); an('dm', k !== 'CHO' && k !== 'NHAN');
+  an('vi', !(k === 'BAN' || k === 'MUA' || x.bangTien)); $('du-n-vi').textContent = k === 'MUA' ? 'Trả từ ví' : 'Tiền về ví';
+  an('sl', !x.coSL); an('tien', x.khoaTien); an('het', !(x.t && k === 'BAN' && !x.coSL)); an('con', !(x.t && k === 'BAN' && !x.coSL && !x.het));
+  if (!x.t) { hop.innerHTML = 'Chọn hoặc tạo tài sản trước.'; return; }
+  $('du-n-sl').textContent = 'Số ' + x.dv + (x.ra ? ' (có ' + slVN(x.slCo) + ')' : '');
+  $('du-n-tien').textContent = { BAN: 'Tiền nhận về', CHO: 'Giá trị món quà', MUA: 'Tiền đã trả', NHAN: 'Giá trị được tặng', TRA: 'Tiền nhận về' }[k] || 'Số tiền';
+  $('du-n-ts').textContent = k === 'TRA' ? 'Khoản đang cho mượn' : 'Tài sản'; $('du-n-con').textContent = 'Giá trị còn lại ở ' + x.t.ten;
+  if (DUA.tuTien && document.activeElement !== $('du-tien')) $('du-tien').value = x.tien ? x.tien.toLocaleString('vi-VN') : '';
+  if (DUA.tuCon && document.activeElement !== $('du-con')) $('du-con').value = x.con.toLocaleString('vi-VN');
+  const vi = (ds('Vi').find(v => v.ma === $('du-vi').value) || {}).ten || 'ví', dm = (ds('DanhMuc').find(d => d.ma === $('du-dm').value) || {}).ten || '', dong = [];
+  if (!x.tien || (x.coSL && x.ra && !x.sl)) dong.push(k === 'BAN' && so(x.t.lop) === 4 ? 'Ghi khi tiền đã rút khỏi sàn về ngân hàng. Tiền còn ở sàn vẫn tính trong giá trị của sàn.' : x.coSL ? 'Gõ số ' + esc(x.dv) + ', app tự nhân theo giá trong sổ. Giá thật khác thì sửa số tiền.' : 'Gõ số tiền thật.');
+  else {
+    dong.push('<b>' + esc(x.t.ten) + '</b> ' + (x.ra ? 'còn ' : 'thành ') + (x.coSL ? slVN(Math.max(0, x.slMoi)) + ' ' + esc(x.dv) + ' · ' : '') + fmtDu(x.con));
+    dong.push(k === 'BAN' || x.bangTien ? '<b>' + esc(vi) + '</b> thêm ' + fmtDu(x.tien) + '. Không tính vào thu.' : k === 'MUA' ? '<b>' + esc(vi) + '</b> bớt ' + fmtDu(x.tien) + '. Không tính vào chi.'
+      : k === 'CHO' ? 'Tính vào chi: <b>' + esc(dm) + '</b> ' + fmtDu(x.tien) + '. Ví không đổi.' : k === 'NHAN' ? 'Tính vào thu: <b>' + esc(dm) + '</b> ' + fmtDu(x.tien) + '. Ví không đổi.' : 'Không tính vào thu chi. Ví không đổi.');
+    if (x.ra && !x.khoaTien && Math.abs(x.lai) >= 1000) dong.push((x.lai > 0 ? 'Lãi ' : 'Lỗ ') + fmtDu(Math.abs(x.lai)) + ' so với giá trong sổ, ghi riêng.');
+  }
+  hop.innerHTML = dong.join('<br>');
+}
+async function luuDua() {
+  const x = tinhDua(), k = x.k, t = x.t, vi = $('du-vi').value || viGanNhat(), gc = $('du-gc').value.trim(), dm = $('du-dm').value;
+  if (!t) return 'Chọn tài sản';
+  if (!$('du-ngay').value) return 'Chọn ngày';
+  if (x.ngay > homNay()) return 'Ngày không sau hôm nay';
+  if (KHO.so && x.ngay < KHO.so.ngay_bat_dau) return 'Ngày trước ngày bắt đầu sổ (' + ngayVN(KHO.so.ngay_bat_dau) + ')';
+  if (kyDaKhoa(x.ngay)) return chuThang(x.ngay.slice(0, 7)) + ' đã khoá. Mở khoá ở Chốt tháng rồi ghi';
+  if (x.coSL && !x.sl) return 'Nhập số ' + x.dv;
+  if (x.ra && x.coSL && x.sl > x.slCo + 1e-9) return t.ten + ' chỉ có ' + slVN(x.slCo) + ' ' + x.dv;
+  if (!x.tien) return 'Nhập số tiền';
+  if (k === 'CHO' && !x.coSL && x.tien > x.co) return t.ten + ' chỉ còn ' + fmtDu(x.co);
+  if ((k === 'CHO' || k === 'NHAN') && !dm) return 'Chọn khoản mục';
+  let kia = k === 'MUON' ? ds('TaiSan').find(y => y.ma === $('du-ai').value) : k === 'TRA' && !x.bangTien ? ds('TaiSan').find(y => y.ma === $('du-ve').value) : null;
+  const ten = $('du-ten').value.trim(); if (k === 'MUON' && !kia && !ten) return 'Nhập tên người mượn';
+  for (const y of [t, kia]) { const m = y && moc(y, homNay()); if (m && x.ngay < m.ngay) return y.ten + ' đã có giá ngày ' + ngayVN(m.ngay) + '. Chọn từ ngày đó trở đi'; }
+  if (k === 'MUON' && !kia) kia = (await luu('TaiSan', { ten: ten + ' mượn ' + (/^vàng/i.test(t.ten) ? 'vàng' : t.ten), lop: 2, nhom: 'Phải thu (cho vay)', chu: t.chu || 'CHUNG', kieu: 'PHAI_THU', so_luong: '0', don_vi: t.don_vi, trang_thai: 'DANG_GIU' })).banGhi;
+  const nh = KIEU_DUA[k].nh + '_' + taoMa() + '_sl' + x.sl;
+  const gd = async (loai, them) => (await luu('GiaoDich', Object.assign({ ngay: x.ngay, so_tien: x.tien, loai, nguoi: DUA.nguoi || toi(), vi_di: RA[loai] ? vi : '', vi_den: VAO[loai] ? vi : '', danh_muc: '', tai_san: '', khoan_no: '', ma_nhom: nh, ghi_chu: gc, nguon: 'TAY' }, them))).banGhi;
+  const sauBan = (g, chu) => luu('DinhGia', { ma: 'db_' + g.ma, tai_san: t.ma, ngay: x.ngay, gia_tri: x.con, nguon: 'SAU_BAN', ghi_chu: chu + ' ' + (x.sl ? slVN(x.sl) + ' ' + x.dv + ' · ' : '') + fmtDu(x.tien) + (x.lai ? ' · lãi/lỗ đã thực hiện ' + fmtDu(x.lai) : '') });
+  if (k === 'BAN' || k === 'CHO' || k === 'MUON') await sauBan(await gd('BAN_TS', { tai_san: t.ma }), k === 'BAN' ? 'Bán' : KIEU_DUA[k].chu);
+  if (k === 'CHO') await gd('CHI', { danh_muc: dm });
+  if (k === 'MUON') await gd('CHO_VAY', { tai_san: kia.ma });
+  if (k === 'NHAN') await gd('THU', { danh_muc: dm });
+  if (k === 'TRA') { const g = await gd('THU_NO', { tai_san: t.ma }); if (x.bangTien) await sauBan(g, 'Trả bằng tiền'); else await gd('MUA_TS', { tai_san: kia.ma }); }
+  if (k === 'MUA' || k === 'NHAN') await gd('MUA_TS', { tai_san: t.ma });
+  if (x.sl) { await luu('TaiSan', Object.assign({}, t, { so_luong: String(x.slMoi) }));
+    if (kia) { const y = ds('TaiSan').find(z => z.ma === kia.ma); await luu('TaiSan', Object.assign({}, y, { so_luong: String(tron4(soLuong(y) + x.sl)) })); } }
+  if (k === 'BAN' || k === 'MUA' || x.bangTien) luuMay('vi_gan_nhat_' + toi(), vi);
+  const v = ds('Vi').find(y => y.ma === vi), sd = v ? soDuVi(v) : 0, bd = k === 'CHO' ? baoDongSauGhi(x.ngay, dm) : '';
+  dongHop(); veTatCa();
+  if (k === 'BAN') return sauKhiBan(x, vi, v), '';
+  toast('Đã ghi ' + { CHO: 'cho, tặng ', MUON: 'cho mượn ', MUA: 'mua ', NHAN: 'được tặng ', TRA: 'nhận lại ' }[k] + (x.sl ? slVN(x.sl) + ' ' + x.dv : fmtDu(x.tien)), null, [bd ? '⚠ ' + bd : '', k === 'MUA' && sd < 0 ? 'Ví ' + v.ten + ' sẽ âm ' + fmtDu(sd) + ' – có khoản thu nào chưa ghi?' : ''].filter(Boolean).join(' · '));
+  return '';
+}
+function sauKhiBan(x, vi, v) {
+  const no = ds('KhoanNo').find(n => gocNo(n) > 0), nut = (k, c, p) => '<button type="button" class="nut-vien" style="margin-top:10px" data-sb="' + k + '">' + c + '</button>';
+  moHop('Đã bán xong', '<p style="font-size:1.05rem">' + fmtDu(x.tien) + ' đã vào <b>' + esc(v ? v.ten : 'ví') + '</b>. Dùng luôn không?</p>' +
+    '<button type="button" class="nut-chinh" style="margin-top:14px" data-sb="VI">Để trong ví</button>' + nut('CHI', 'Chi vào việc khác') + nut('MUA', 'Mua tài sản khác') + (no ? nut('NO', 'Trả nợ') : ''), null);
+  $('hop-than').onclick = e => { const b = e.target.closest('[data-sb]'); if (!b) return; $('hop-than').onclick = null; dongHop(); const c = { vi, tien: x.tien, ngay: x.ngay };
+    if (b.dataset.sb === 'CHI') moS6(null, Object.assign({ tab: 'CHI' }, c));
+    if (b.dataset.sb === 'MUA') { const k = ds('TaiSan').find(t => t.kieu !== 'PHAI_THU' && so(t.lop) >= 2 && t.ma !== x.t.ma); moDua('MUA', Object.assign({ ts: k && k.ma }, c)); }
+    if (b.dataset.sb === 'NO') moS6(null, { tab: 'KHAC', loai: 'TRA_NO', no: no.ma, vi, ngay: x.ngay, goc: Math.min(x.tien, gocNo(no)) }); };
 }
 
 /* ═════════ S5 Nhà mình (tạm thời đến Đợt 6) ═════════ */
@@ -1571,9 +1777,11 @@ function moTaGD(g) {
   const dm = ds('DanhMuc').find(d => d.ma === g.danh_muc);
   const ts = g.tai_san ? ds('TaiSan').find(x => x.ma === g.tai_san) : null, no = g.khoan_no ? ds('KhoanNo').find(x => x.ma === g.khoan_no) : null;
   const vi = m => (ds('Vi').find(v => v.ma === m) || {}).ten || '';
-  const ten = (g.loai === 'THU' || g.loai === 'CHI') ? (dm ? dm.ten : LOAI_TEN[g.loai]) : LOAI_TEN[g.loai] + (ts ? ' · ' + ts.ten : '') + (no ? ' · ' + no.ten : '');
+  const ten = (g.loai === 'THU' || g.loai === 'CHI') ? (dm ? dm.ten : LOAI_TEN[g.loai]) : (laDongPhu(g) ? Object.values(KIEU_DUA).find(k => k.nh === nhomDua(g).nh).chu : LOAI_TEN[g.loai]) + (ts ? ' · ' + ts.ten : '') + (no ? ' · ' + no.ten : '');
   const ico = (g.loai === 'THU' || g.loai === 'CHI') ? (dm && dm.bieu_tuong) || '•' : LOAI_ICO[g.loai] || '•';
-  const phu = [tenNguoi(g.nguoi), g.loai === 'CHUYEN_VI' ? vi(g.vi_di) + ' → ' + vi(g.vi_den) : vi(g.vi_di || g.vi_den), g.ghi_chu].filter(Boolean).join(' · ');
+  const nd = nhomDua(g), cap = nd && laCap(g), kd = cap && Object.values(KIEU_DUA).find(k => k.nh === nd.nh), tsN = nd && (ts || (cap && ds('TaiSan').find(x => x.ma === (capCua(g) || {}).tai_san)));
+  const slN = nd && nd.sl ? slVN(nd.sl) + ' ' + (String((tsN || {}).don_vi || '').trim()) : '', viN = cap ? (g.loai === kd.phu || !tsN ? kd.chu : { CHI: 'từ ' + tsN.ten, THU: 'vào ' + tsN.ten }[g.loai] || 'bằng hiện vật') : '';
+  const phu = [tenNguoi(g.nguoi), slN, cap ? viN : g.loai === 'CHUYEN_VI' ? vi(g.vi_di) + ' → ' + vi(g.vi_den) : vi(g.vi_di || g.vi_den), g.ghi_chu].filter(Boolean).join(' · ');
   const dau = g.loai === 'THU' ? '+' : (g.loai === 'CHI' || g.loai === 'TRA_LAI') ? '−' : '';
   const mau = g.loai === 'THU' ? 'xanh' : (g.loai === 'CHI' || g.loai === 'TRA_LAI') ? 'do' : 'mo';
   return '<div class="dong bam" data-gd="' + esc(g.ma) + '"><div class="ico">' + esc(ico) + '</div><div class="giua"><div class="ten">' + esc(ten) + '</div><div class="phu">' + esc(phu) +
@@ -1588,7 +1796,7 @@ function veS5() {
   const t = tongHop(d);
   $('s5-rong').textContent = fmtDu(t.rong);
   $('s5-rong-chi-tiet').textContent = 'Tài sản ' + fmtGon(t.tien + t.ts) + ' − nợ ' + fmtGon(t.no);
-  const gan = ds('GiaoDich').slice().sort((a, b) => (b.ngay + b.luc_tao).localeCompare(a.ngay + a.luc_tao)).slice(0, 3);
+  const gan = ds('GiaoDich').filter(g => !laDongPhu(g)).sort((a, b) => (b.ngay + b.luc_tao).localeCompare(a.ngay + a.luc_tao)).slice(0, 3);
   $('s5-gan-day').innerHTML = gan.length ? gan.map(moTaGD).join('') : '<div class="trong">Chưa có khoản nào. Bấm ＋ Ghi.</div>';
 }
 
@@ -1620,7 +1828,7 @@ function veS7() {
   }
   $('s7-lich').innerHTML = h;
   const q = S7.tim.toLowerCase();
-  const loc = gdThang.filter(g => (!S7.ngay || g.ngay === S7.ngay) && (!q || (moTaGD(g).toLowerCase().includes(q)) || String(g.so_tien).includes(q.replace(/\D/g, '') || '§')))
+  const loc = gdThang.filter(g => !laDongPhu(g) && (!S7.ngay || g.ngay === S7.ngay) && (!q || (moTaGD(g).toLowerCase().includes(q)) || String(g.so_tien).includes(q.replace(/\D/g, '') || '§')))
     .sort((a, b) => (b.ngay + b.luc_tao).localeCompare(a.ngay + a.luc_tao));
   const theoNgay = {}; loc.forEach(g => (theoNgay[g.ngay] = theoNgay[g.ngay] || []).push(g));
   $('s7-ds').innerHTML = Object.keys(theoNgay).length ? Object.keys(theoNgay).map(k => {
@@ -2129,10 +2337,10 @@ function veS12() {
   const t = ds('TaiSan').find(x => x.ma === S12.ma); if (!t) return diToi('taisan');
   const laPT = t.kieu === 'PHAI_THU', qt = laQT();
   $('s12-ten').textContent = t.ten; $('s12-gt').textContent = fmtDu(giaTriTS(t));
-  $('s12-phu').textContent = ['Lớp ' + t.lop + ' · ' + LOP[so(t.lop)], t.nhom, laPT ? 'phải thu' : '', CHU[t.chu], t.so_luong ? t.so_luong + ' ' + (t.don_vi || '') : ''].filter(Boolean).join(' · ');
+  $('s12-phu').textContent = ['Lớp ' + t.lop + ' · ' + LOP[so(t.lop)], t.nhom, laPT ? 'phải thu' : '', CHU[t.chu], soLuong(t) > 0 ? slVN(soLuong(t)) + ' ' + (t.don_vi || '') : ''].filter(Boolean).join(' · ');
   const nut = [];
-  if (laPT) { nut.push(['Ghi cho vay thêm', 'CHO_VAY'], ['Ghi thu nợ về', 'THU_NO']); }
-  else { if (qt) nut.push(['Định giá lại', 'DG']); nut.push(['Ghi mua thêm', 'MUA_TS']); if (qt) nut.push(['Ghi bán', 'BAN_TS']); }
+  if (laPT) { if (soLuong(t) > 0 && qt) nut.push(['Nhận lại ' + (donVi(t) === 'chỉ' ? 'vàng' : donVi(t)), 'TRA']); else if (!String(t.don_vi || '').trim()) nut.push(['Ghi cho vay thêm', 'CHO_VAY'], ['Ghi thu nợ về', 'THU_NO']); }
+  else if (qt) { if (giaTriTS(t) > 0) nut.push(['Bán, đưa đi', 'BAN_TS']); nut.push(['Mua, nhận thêm', 'MUA_TS'], ['Định giá lại', 'DG']); }
   if (qt) nut.push(['Sửa thông tin', 'SUA']);
   $('s12-nut').innerHTML = nut.map((x, i) => '<button class="' + (i === 0 ? 'nut-chinh' : 'nut-vien') + '" style="margin-top:0" data-s12="' + x[1] + '">' + x[0] + '</button>').join('');
   const dong = [];
@@ -2721,11 +2929,42 @@ function duLieuXuat() {
 
 /* ═════════ Hướng dẫn sử dụng ═════════ */
 function boDau(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+// Tìm bằng câu hỏi thường ngày: quét hết chữ trong mọi mục, bỏ chữ thừa, hiểu từ gần nghĩa, mục khớp nhất mở sẵn
+const HD_THUA = new Set('thi la ma cai nao sao the nhu gi nhe nha a oi di toi minh em anh chi_ muon can phai lam cach huong dan ghi vao app o khong ko co mot nhung cua cho_ khi roi de xong het len ra voi va hay bi dang'.split(' '));
+const HD_GAN = [['mừng', 'biếu', 'tặng', 'cưới', 'quà', 'đám cưới'], ['cổ phiếu', 'chứng khoán', 'coin', 'bitcoin', 'sàn', 'vps', 'xtb', 'etf'], ['mượn', 'cho mượn'], ['mã khoá', 'mật khẩu', 'mã khóa', 'mã pin', 'đăng nhập', 'đăng xuất'], ['xoá', 'xóa', 'ghi nhầm', 'ghi sai', 'nhầm', 'sai', 'sửa'], ['rút tiền', 'atm', 'chuyển tiền', 'chuyển khoản', 'chuyển ví'],
+  ['khoản mục', 'danh mục', 'loại chi'], ['lương', 'định kỳ', 'hằng tháng', 'hàng tháng', 'tiền nhà', 'học phí'], ['trả nợ', 'trả góp', 'vay ngân hàng'], ['thu nợ', 'trả lại', 'đòi nợ', 'người ta trả', 'nhận lại'], ['ngân sách', 'hạn mức', 'vượt'], ['báo cáo', 'thống kê', 'tiêu bao nhiêu'], ['đối soát', 'lệch', 'không khớp', 'số dư'], ['giá vàng', 'cập nhật giá', 'định giá'], ['sao lưu', 'khôi phục', 'excel', 'mất dữ liệu'], ['tiêu', 'chi tiêu', 'ăn', 'mua đồ', 'đi chợ'], ['tiền mặt', 'thu tiền']];
+const HD_KHOA = { b1: 'kích hoạt, cài app, màn hình chính, mật khẩu, đăng nhập', b3: 'thêm ví, thêm tài khoản ngân hàng', b4: 'thêm tài sản, thêm vàng, khai nợ', b5: 'vợ dùng chung, mời vợ', b6: 'ghi chi, ghi thu, nhận lương', b7: 'ghi chi, tiêu tiền, đi chợ, ăn', b8: 'tiền lệch, lệch với ngân hàng, lệch số dư, không khớp tiền', b9: 'hạn mức chi, vượt chi', b10: 'xem đã tiêu bao nhiêu, thống kê', b13: 'khoá tháng, mở khoá tháng', b14: 'cập nhật giá vàng, giá cổ phiếu, đổi giá',
+  ban: 'bán vàng, bán hết vàng, bán đất, bán nhà, bán tài sản lấy tiền mặt', banck: 'bán cổ phiếu, bán chứng khoán, bán hết, rút tiền từ sàn, bán coin', cho: 'mừng cưới vàng, tặng vàng, cho vàng, biếu vàng, đi đám bằng vàng', muon: 'cho mượn vàng, trả vàng, nhận lại vàng', muats: 'được tặng, được cho vàng, mua vàng, mua thêm vàng, được tặng vàng, mua cổ phiếu, nạp tiền vào sàn, thừa kế', saits: 'xoá khoản bán vàng, ghi nhầm vàng',
+  chuyen: 'rút tiền atm, chuyển khoản, nộp tiền, vợ chuyển chồng', chovay: 'cho vay tiền, cho mượn tiền, thu nợ, đòi nợ, người ta trả tiền', vay: 'vay tiền, vay ngân hàng, mượn tiền, trả nợ, trả góp, trả lãi', sua: 'nhầm, sai, xoá khoản, sửa khoản, ghi nhầm, ghi sai', danhmuc: 'thêm khoản mục, đổi tên khoản mục, loại chi', dinhky: 'lương hằng tháng, tiền nhà, học phí, tự nhắc', saoluu: 'mất dữ liệu, tải excel, khôi phục', quyen: 'vợ được làm gì, quyền', suco: 'quên mã khoá, quên mật khẩu, tự đăng xuất, mất mạng, chưa đồng bộ, viền vàng, không chọn được khoản mục', tu: 'nghĩa là gì, là gì' };
+const HD_GOI = ['Bán hết vàng', 'Mừng cưới bằng vàng', 'Bán cổ phiếu', 'Rút tiền ATM', 'Cho vay tiền', 'Ghi nhầm', 'Quên mã khoá'];
+let hdKho = null;
+const chuanHD = x => ' ' + String(x).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+function khoHD() {
+  return hdKho || (hdKho = $$('#man-huongdan details.hd-buoc[id]').map(d => { const id = d.id.slice(3), t = d.querySelector('summary span:last-child').cloneNode(true); t.querySelectorAll('.hd-tt').forEach(x => x.remove());
+    const m = { ten: chuanHD(t.textContent), khoa: chuanHD(HD_KHOA[id] || ''), than: chuanHD(d.textContent) }, o = { d, dau: m, kd: {}, cau: (HD_KHOA[id] || '').split(',').map(x => boDau(chuanHD(x)).trim()) }; for (const k in m) o.kd[k] = boDau(m[k]); return o; }));
+}
+function timHD(cau) {
+  const q = chuanHD(cau), qk = boDau(q), coDau = q !== qk, tu = q.trim().split(' ').filter(Boolean);
+  let chinh = tu.filter(w => !HD_THUA.has(boDau(w))); if (!chinh.length) chinh = tu;
+  const cum = chinh.map((w, i) => i ? chinh[i - 1] + ' ' + w : '').filter(Boolean);
+  const gan = HD_GAN.filter(n => n.some(x => coDau ? q.includes(' ' + x + ' ') : qk.includes(' ' + boDau(x) + ' '))).map(n => n.filter(x => !(coDau ? q : qk).includes(' ' + (coDau ? x : boDau(x)) + ' ')));
+  const co = (o, k, w, dauTu) => { const e = dauTu ? '' : ' '; return coDau && w !== boDau(w) ? (o.dau[k].includes(' ' + w + e) ? 1 : 0) : (o.kd[k].includes(' ' + boDau(w) + e) ? 1 : 0); };
+  return khoHD().map(o => { let d = 0, trung = 0;
+    chinh.forEach((w, i) => { const cuoi = i === chinh.length - 1 && w.length > 1, x = co(o, 'ten', w, cuoi) * 6 + co(o, 'khoa', w, cuoi) * 5 + co(o, 'than', w, cuoi); if (x) trung++; d += x; });
+    cum.forEach(c => { d += co(o, 'ten', c) * 8 + co(o, 'khoa', c) * 8 + co(o, 'than', c) * 3; });
+    gan.forEach(n => { if (n.some(x => co(o, 'ten', x))) d += 5; if (n.some(x => co(o, 'khoa', x))) d += 4; if (n.some(x => co(o, 'than', x))) { d += 1; if (!trung) trung = 1; } });
+    if (q.trim().length > 2 && co(o, 'khoa', q.trim())) d += 10;
+    if (o.cau.includes(boDau(chinh.join(' ')))) d += 12;
+    return { o, d: trung ? d * (0.4 + 0.6 * trung / chinh.length) : 0 }; }).filter(x => x.d >= 1).sort((a, b) => b.d - a.d);
+}
 function timHuongDan() {
-  const q = boDau($('hd-tim').value.trim()); let n = 0;
-  $$('#man-huongdan .hd-buoc').forEach(d => { const co = !q || boDau(d.textContent).includes(q); d.classList.toggle('an', !co); d.open = !!q && co; if (q && co) n++; });
-  $$('#man-huongdan .hd-gd').forEach(g => { const co = !q || g.querySelector('.hd-buoc:not(.an)'); g.classList.toggle('an', !co); g.open = !!q && !!co; });
-  $('hd-kq').textContent = q ? (n ? n + ' mục có "' + $('hd-tim').value.trim() + '"' : 'Không thấy. Thử chữ khác, VD: "ví", "xoá", "mã khoá".') : '';
+  const cau = $('hd-tim').value.trim(), ra = $('hd-ra'), kq = cau ? timHD(cau) : [], loc = kq.filter((x, i) => !i || x.d >= kq[0].d * 0.35).slice(0, 5);
+  $$('#man-huongdan .hd-gd').forEach(g => { g.classList.toggle('an', !!cau); }); ra.classList.toggle('an', !loc.length);
+  $('man-huongdan').querySelector('.hd-dau').classList.toggle('an', !!cau);   // nhường chỗ cho kết quả khi bàn phím đang mở
+  ra.innerHTML = ''; if (loc.length) { const the = document.createElement('div'); the.className = 'the'; the.style.padding = '2px 14px';
+    loc.forEach((x, i) => { const c = x.o.d.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('data-buoc'); c.classList.remove('an'); c.open = !i; if (!i) c.style.borderTop = '0'; c.querySelectorAll('[data-hd-so]').forEach(e => e.removeAttribute('data-hd-so')); the.appendChild(c); }); ra.appendChild(the); }
+  $('hd-goi').innerHTML = loc.length ? '' : HD_GOI.map(g => '<button type="button" class="nut-nho" data-hd-goi="' + g + '">' + g + '</button>').join('');
+  $('hd-kq').textContent = !cau ? 'Gõ điều đang vướng, hoặc chạm một câu hay hỏi:' : loc.length > 1 ? 'Khớp nhất đã mở sẵn. Chưa đúng thì chạm mục bên dưới.' : loc.length ? '' : 'Không thấy. Gõ ngắn lại, VD "bán vàng", hoặc chạm một câu:';
 }
 function moMucHD(id) {
   const d = $('hd-' + id); if (!d) return;
@@ -2792,7 +3031,7 @@ const HD_LAM = {
   vi: () => { if (!laQT()) return toast('Chỉ quản trị tạo được ví'); diToi(soSanSang() ? 'taisan' : 's2'); moFormVi(); },
   xong: () => { if (!soSanSang()) { diToi('s2'); setTimeout(() => $('s2-xong').scrollIntoView({ block: 'center' }), 60); } else { diToi('taisan'); if (laQT()) moFormTS(); } },
   moi: () => diToi(soSanSang() ? 'caidat' : 's2'),
-  ghi: () => moS6(), doisoat: () => diToi('doisoat'), ngansach: () => diToi('ngansach'), baocao: () => diToi('baocao'),
+  ghi: () => moS6(), taisan: () => diToi('taisan'), doisoat: () => diToi('doisoat'), ngansach: () => diToi('ngansach'), baocao: () => diToi('baocao'),
   ngan: () => diToi('tuanhoan'), kaizen: () => diToi('kaizen'), chot: () => diToi('chotky'),
   dinhgia: () => { diToi('taisan'); locS11('dg'); }, chiatien: () => diToi('chiatien')
 };
@@ -3033,7 +3272,9 @@ async function chonTepNX(f) {
 }
 
 /* ═════════ Gắn sự kiện cho phần hoàn thiện ═════════ */
-$('hd-tim').addEventListener('input', timHuongDan);
+$('hd-tim').addEventListener('input', timHuongDan); timHuongDan();
+$('hd-tim').addEventListener('keydown', e => { if (e.key === 'Enter') $('hd-tim').blur(); });
+$('hd-goi').addEventListener('click', e => { const b = e.target.closest('[data-hd-goi]'); if (b) { $('hd-tim').value = b.dataset.hdGoi; timHuongDan(); } });
 Object.assign(VE_MAN, { huongdan: veHuongDan, taisan: veS10, tsct: veS12, noct: veS13, chiatien: veS14, xuhuong: veS18, chotky: veS19, doisoat: veS20, kaizen: veS21, caidat: veS22, saoluu: veS23, ngan: () => veS17(), tuanhoan: () => veS16(), ngansach: () => veS9(), baocao: () => veS8() });
 $('nut-menu').addEventListener('click', moMenu);
 VE_MAN.nhapexcel = veNhapExcel;
@@ -3083,7 +3324,7 @@ document.addEventListener('click', async e => {
   const mts = t.closest('[data-mo-ts]'); if (mts) return moTS(mts.dataset.moTs);
   const mno = t.closest('[data-mo-no]'); if (mno) return moNo(mno.dataset.moNo);
   const s12 = t.closest('[data-s12]'); if (s12) { const ts = ds('TaiSan').find(x => x.ma === S12.ma), k = s12.dataset.s12;
-    if (k === 'DG') return moFormDinhGia(ts); if (k === 'SUA') return moFormTS(ts.ma); return moS6(null, { tab: 'KHAC', loai: k, ts: ts.ma }); }
+    if (k === 'DG') return moFormDinhGia(ts); if (k === 'SUA') return moFormTS(ts.ma); if (k === 'TRA') return moDua('TRA', { ts: ts.ma }); return moS6(null, { tab: 'KHAC', loai: k, ts: ts.ma }); }
   const gm = t.closest('[data-ghi-mua]'); if (gm) { const l = so(gm.dataset.ghiMua), ts = ds('TaiSan').find(x => so(x.lop) === l && x.kieu !== 'PHAI_THU'); return moS6(null, { tab: 'KHAC', loai: 'MUA_TS', tien: so(gm.dataset.tien), ts: ts ? ts.ma : '', ghi_chu: 'Chia tiền vào lớp ' + l }); }
   const s19di = t.closest('[data-s19-di]'); if (s19di) { const d = s19di.dataset.s19Di; if (d === 'dg') { diToi('taisan'); return locS11('dg'); } if (d === 'tuanhoan') { S16.thang = S19.thang; } return diToi(d); }
   const s19x = t.closest('[data-s19-xong]'); if (s19x) return datBuoc(s19x.dataset.s19Xong, 'xong');
@@ -3151,7 +3392,8 @@ $('s2-xong').addEventListener('click', xongS2);
 $('s6-luu').addEventListener('click', luuS6);
 $('s6-xoa').addEventListener('click', xoaS6);
 $('s6-tab').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S6.tab = b.dataset.tab; S6.dm = null; veS6(); });
-$('s6-loai').addEventListener('change', () => { S6.loai = $('s6-loai').value; veS6(); });
+$('s6-loai').addEventListener('change', () => { const l = $('s6-loai').value; if (l === 'MUA_TS' || l === 'BAN_TS') return sangDua(l === 'MUA_TS' ? 'MUA' : 'BAN'); S6.loai = l; veS6(); });
+$('s6-vi').addEventListener('change', () => { if ($('s6-vi').value === '__ts') sangDua('CHO'); });
 $('s6-dm').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (b && !S6.chiXem) chonDanhMuc(b.dataset.dm); });
 // Chạm khi bàn phím đang mở: nhận ngay lúc nhấc ngón tay, không chờ "click" (bàn phím sập làm màn hình trôi, click rơi mất)
 function chamNgay(vung, chon, lam) {
@@ -3163,16 +3405,15 @@ function chamNgay(vung, chon, lam) {
 }
 chamNgay($('s6-dm'), '[data-dm]', b => { if (S6.chiXem) return; const o = document.activeElement; chonDanhMuc(b.dataset.dm); if (o && o.id === 's6-tien' && docTien(o)) o.blur(); });
 chamNgay($('s6-luu').parentNode, '#s6-luu', () => luuS6());
+chamNgay($('hop-luu').parentNode, '#hop-luu', b => b.click());
 // Bàn phím mở: thu tấm ghi vào đúng phần màn hình còn thấy, để cuộn được tới khoản mục cuối
 (() => { const v = window.visualViewport; if (!v) return;
   const tinh = () => { const mo = v.scale < 1.05 && window.innerHeight - v.height > 120, g = document.documentElement;
     g.classList.toggle('co-ban-phim', mo); if (mo) { g.style.setProperty('--vt', v.offsetTop + 'px'); g.style.setProperty('--vh', v.height + 'px'); } };
   v.addEventListener('resize', tinh); v.addEventListener('scroll', tinh); })();
-[$('s6-tien'), $('s6-goc'), $('s6-lai'), $('s6-con-lai')].forEach(boDinhDangTien);
-$('s6-tien').addEventListener('input', () => { if (S6.tab === 'KHAC' && S6.loai === 'BAN_TS') capNhatConLai(); });
+[$('s6-tien'), $('s6-goc'), $('s6-lai')].forEach(boDinhDangTien);
 $('s6-ts').addEventListener('change', () => {
   if ($('s6-ts').value === '__moi') { const L = S6.loai; moFormTS(null, (L === 'CHO_VAY' || L === 'THU_NO') ? 'PHAI_THU' : 'THUONG', ma => { veS6(); $('s6-ts').value = ma; }); }
-  else if (S6.loai === 'BAN_TS') capNhatConLai();
 });
 $('s6-no').addEventListener('change', () => { if ($('s6-no').value === '__moi') moFormNo(null, ma => { veS6(); $('s6-no').value = ma; }); });
 $('s7-lui').addEventListener('click', () => doiThangS7(-1));
