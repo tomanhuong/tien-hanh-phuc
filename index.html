@@ -43,6 +43,7 @@ select option{background:var(--sheet)}
 .chao{color:var(--txt2);font-size:.95rem;font-style:italic;margin:2px 0 18px}
 .nhan{display:block;text-align:left;font-family:var(--mono);font-size:11.5px;color:var(--txt2);margin:14px 0 6px;letter-spacing:.02em}
 .chon-vai{display:flex;gap:8px}
+.s1-ten{font-size:1.3rem;font-weight:600;margin-bottom:2px}
 .chon-vai button{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
 .chon-vai button.dang-chon{border-color:var(--gold);color:var(--gold);font-weight:700;background:rgba(255,212,0,.08)}
 .o-ma{width:100%;padding:12px;border-radius:var(--r2);border:1px solid var(--line);background:rgba(255,255,255,.06);
@@ -128,6 +129,10 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
 .tam-nen{position:fixed;inset:0;z-index:40;background:rgba(10,9,30,.72);display:flex;align-items:flex-end}
 .tam{width:100%;max-width:560px;margin:0 auto;background:var(--sheet);border:1px solid var(--line);border-radius:20px 20px 0 0;
   padding:16px 16px calc(20px + var(--sab));max-height:92vh;max-height:92dvh;overflow-y:auto}
+.co-ban-phim .tam-nen{top:var(--vt);bottom:auto;height:var(--vh)}
+.co-ban-phim .tam{max-height:calc(var(--vh) - 8px);padding-bottom:16px}
+.luoi-dm button,#s6-luu{touch-action:manipulation}
+.luoi-dm.thieu{outline:2px solid var(--warn);outline-offset:4px;border-radius:10px}
 .dau-tam{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .dau-tam strong{flex:1;font-size:1.25rem;font-weight:600}
 .the-chon{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;padding:3px;margin-bottom:12px}
@@ -268,8 +273,9 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
     <div class="logo">⬡</div>
     <div class="ten-app">Nhà mình</div>
     <div class="chao">Sổ tài chính của hai vợ chồng</div>
-    <span class="nhan">Tôi là</span>
-    <div class="chon-vai">
+    <div id="s1-chao" class="an"><div class="s1-ten" id="s1-ten"></div><div class="mo" id="s1-ly-do"></div></div>
+    <span class="nhan" id="s1-nhan-vai">Tôi là</span>
+    <div class="chon-vai" id="s1-chon-vai">
       <button type="button" id="vai-CHONG">Chồng</button>
       <button type="button" id="vai-VO">Vợ</button>
     </div>
@@ -277,6 +283,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
       <label class="nhan" for="ma-mo">Mã khoá</label>
       <input class="o-ma" id="ma-mo" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">
       <button class="nut-chinh" id="nut-mo">Mở sổ</button>
+      <button class="nut-phu an" id="nut-doi-nguoi" type="button">Không phải tôi, đổi người</button>
       <button class="nut-phu" id="nut-lan-dau" type="button">Lần đầu dùng? Kích hoạt</button>
     </div>
     <div id="s1-dat" class="an">
@@ -603,7 +610,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
           <details class="hd-buoc" id="hd-b1" data-buoc="1"><summary><span class="hd-so" data-hd-so="1">1</span><span>Vào app lần đầu</span></summary>
             <p class="hd-vi"><b>Vì sao:</b> Mỗi người có mã khoá riêng, nên sổ chỉ hai vợ chồng mở được, và app biết ai đang ghi.</p>
             <ol><li>Mở app → chọn <b>Chồng</b> → bấm <b>Lần đầu dùng? Kích hoạt</b>.</li><li>Nhập <b>mã kích hoạt 6 số</b>. Chồng lấy mã trong Apps Script (hàm <i>khoiTao</i>); vợ nhận mã do chồng tạo ở bước 5.</li><li>Đặt <b>mã khoá</b> 6–8 số, nhập lại lần nữa → <b>Kích hoạt và vào sổ</b>.</li><li>Đưa app ra màn hình chính: iPhone: Safari → nút Chia sẻ → <i>Thêm vào MH chính</i>. Android: Chrome → ⋮ → <i>Thêm vào màn hình chính</i>.</li></ol>
-            <div class="hd-them">Lần sau mở app chỉ cần nhập mã khoá. Máy nhớ 30 ngày.</div>
+            <div class="hd-them">Lần sau mở app là vào thẳng. Máy chỉ hỏi lại mã khoá khi 30 ngày liền không mở app.</div>
             <p class="hd-xong">✅ <b>Xong khi thấy:</b> màn <b>Thiết lập sổ</b> có 4 khối đánh số.</p>
             <div class="hd-nut"><button class="nut-nho" data-hd-mo="2">Tiếp: 2 · Khai sổ ›</button></div>
           </details>
@@ -739,14 +746,14 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
             <ol><li>☰ → Cài đặt → <b>＋ Định kỳ</b>.</li><li>Tên, Thu/Chi, số tiền, danh mục, ví, ngày trong tháng → <b>Lưu</b>.</li></ol><p>Đến ngày, Nhà mình hỏi; bấm <b>Ghi</b> hoặc <b>Bỏ qua</b>. App không tự ghi.</p>
           </details>
           <details class="hd-buoc" id="hd-saoluu"><summary><span class="hd-so">•</span><span>Sao lưu, khôi phục, xuất Excel</span></summary>
-            <ul><li>App tự sao lưu 7 ngày một lần vào Google Drive, thư mục "Sao lưu Tài chính Gia đình".</li><li>☰ → <b>Sao lưu &amp; xuất</b> → <b>Sao lưu ngay</b> · <b>Tải bản sao lưu về máy</b> · <b>Tải bảng tính (.xlsx)</b>.</li><li>Khôi phục (chồng): bấm <b>Khôi phục</b> cạnh một bản → xác nhận 2 lần. Mã khoá giữ nguyên.</li></ul>
+            <ul><li>App tự sao lưu 7 ngày một lần vào Google Drive, thư mục "Sao lưu Tài chính Gia đình".</li><li>☰ → <b>Sao lưu &amp; xuất</b> → <b>Sao lưu ngay</b> · <b>Tải bản sao lưu về máy</b> · <b>Tải bảng tính (.xlsx)</b>.</li><li>Khôi phục: bấm <b>Khôi phục</b> cạnh một bản → xác nhận 2 lần. Mã khoá giữ nguyên.</li></ul>
           </details>
           <details class="hd-buoc" id="hd-quyen"><summary><span class="hd-so">•</span><span>Ai làm được gì</span></summary>
             <table class="bang"><tr><th>Việc</th><th>Chồng</th><th>Vợ</th></tr>
 <tr><td>Ghi, xem sổ, báo cáo, 4 ngăn, tháp</td><td>✓</td><td>✓</td></tr>
 <tr><td>Ngân sách, Kaizen, đối soát, sao lưu, xuất</td><td>✓</td><td>✓</td></tr>
-<tr><td>Sửa, xoá khoản</td><td>Mọi khoản</td><td>Khoản mình ghi</td></tr>
-<tr><td>Ví, tài sản, nợ, định giá, danh mục, cài đặt, khoá tháng, khôi phục</td><td>✓</td><td>–</td></tr></table>
+<tr><td>Sửa, xoá khoản</td><td>Mọi khoản</td><td>Mọi khoản</td></tr>
+<tr><td>Ví, tài sản, nợ, định giá, danh mục, cài đặt, khoá tháng, khôi phục</td><td>✓</td><td>✓</td></tr></table>
           </details>
           <details class="hd-buoc" id="hd-suco"><summary><span class="hd-so">•</span><span>Khi gặp sự cố</span></summary>
             <table class="bang">
@@ -755,7 +762,7 @@ nav.duoi .khung{display:flex;align-items:flex-end;justify-content:space-between;
 <tr><td><b>"Sai 5 lần"</b></td><td>Chờ 5 phút.</td></tr>
 <tr><td><b>"Chưa đồng bộ n khoản"</b></td><td>Có mạng lại thì bấm <b>Thử lại</b>. Đừng ghi lại lần nữa.</td></tr>
 <tr><td><b>Không thấy khoản người kia vừa ghi</b></td><td>Bấm ⟳ góc trên.</td></tr>
-<tr><td><b>"Tháng … đã khoá"</b></td><td>☰ → Chốt tháng → <b>Mở khoá</b> (chồng).</td></tr>
+<tr><td><b>"Tháng … đã khoá"</b></td><td>☰ → Chốt tháng → <b>Mở khoá</b>.</td></tr>
 <tr><td><b>Mua vàng sao không vào chi?</b></td><td>Mua tài sản là đổi tiền thành tài sản, không phải tiêu.</td></tr>
 <tr><td><b>"Không kết nối được máy chủ"</b></td><td>Kiểm tra mạng. Vẫn lỗi: Apps Script → Quản lý triển khai, xem quyền "Bất kỳ ai".</td></tr></table>
           </details>
@@ -883,7 +890,7 @@ function fmtGon(n) {
 }
 function docTien(el) { return parseInt(String(el.value).replace(/\D/g, ''), 10) || 0; }
 function ganTien(el, n) { el.value = n ? Math.round(n).toLocaleString('vi-VN') : ''; }
-function boDinhDangTien(el) { el.addEventListener('input', () => { const n = docTien(el); el.value = n ? n.toLocaleString('vi-VN') : ''; }); }
+function boDinhDangTien(el) { el.addEventListener('input', () => { const so = String(el.value).replace(/\D/g, ''); el.value = so === '' ? '' : docTien(el).toLocaleString('vi-VN'); }); }   // gõ 0 vẫn giữ số 0
 
 function toast(chu, nut, canhBao) {
   const t = $('toast');
@@ -894,22 +901,49 @@ function toast(chu, nut, canhBao) {
 }
 
 /* ═════════ Cổng gọi máy chủ (M3) ═════════ */
-async function goi(hanhDong, them) {
-  let phanHoi;
+async function goiMay(hanhDong, them, phien) {
+  const ngat = new AbortController(), han = 30000 + 1000 * ((them && them.ds && them.ds.length) || 0);   // không chờ vô hạn khi điện thoại ngủ giữa chừng
+  const hen = setTimeout(() => ngat.abort(), han);
   try {
-    const r = await fetch(CAU_HINH.API_URL, { method: 'POST', redirect: 'follow',
+    const r = await fetch(CAU_HINH.API_URL, { method: 'POST', redirect: 'follow', signal: ngat.signal,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ phien: KHO.phien, hanhDong }, them || {})) });
-    phanHoi = await r.json();
+      body: JSON.stringify(Object.assign({ phien, hanhDong }, them || {})) });
+    return await r.json();
   } catch (e) { throw new Error('Không kết nối được máy chủ'); }
-  if (phanHoi && phanHoi.ok) return phanHoi;
-  if (phanHoi && phanHoi.canDangNhap) { quenPhien(); hienDangNhap(); }
-  throw Object.assign(new Error((phanHoi && phanHoi.loi) || 'Lỗi không rõ'), { phanHoi });
+  finally { clearTimeout(hen); }
+}
+async function goi(hanhDong, them) {
+  const phien = KHO.phien;
+  let tl = await goiMay(hanhDong, them, phien);
+  if (tl && !tl.ok && tl.canDangNhap && phien && phien === KHO.phien) {      // hỏi lại cho chắc rồi mới bắt đăng nhập
+    await new Promise(r => setTimeout(r, 1200));
+    if (phien === KHO.phien) tl = await goiMay(hanhDong, them, phien);
+  }
+  if (tl && tl.ok) return tl;
+  // Chỉ thoát khi đúng phiên đang dùng hết hạn; câu trả lời muộn của phiên cũ thì bỏ qua
+  if (tl && tl.canDangNhap && phien && phien === KHO.phien) { quenPhien(); hienDangNhap(true); }
+  throw Object.assign(new Error((tl && tl.loi) || 'Lỗi không rõ'), { phanHoi: tl });
 }
 
-/* ═════════ Phiên đăng nhập 30 ngày (R31) ═════════ */
-function quenPhien() { KHO.phien = null; luuMay('phien', null); luuMay('phien_het', null); }
-function nhoPhien(r) { KHO.phien = r.phien; luuMay('phien', r.phien); luuMay('phien_het', String(r.hetHan)); luuMay('vai', r.toi.vai_tro); }
+/* ═════════ Phiên đăng nhập 30 ngày kể từ lần dùng cuối (R31) ═════════ */
+// Phiên cất ở 2 nơi trên máy: điện thoại lỡ xoá một nơi thì lấy lại từ nơi kia
+function khoDuPhong(viec) {
+  return new Promise(xong => {
+    const hen = setTimeout(() => xong(null), 1500), ra = v => { clearTimeout(hen); xong(v); };
+    try {
+      const m = indexedDB.open('nha_minh', 1);
+      m.onupgradeneeded = () => m.result.createObjectStore('kho');
+      m.onerror = () => ra(null);
+      m.onsuccess = () => { try { const t = m.result.transaction('kho', 'readwrite'), q = viec(t.objectStore('kho')); t.oncomplete = () => { ra(q ? q.result : null); m.result.close(); }; t.onerror = t.onabort = () => ra(null); } catch (e) { ra(null); } };
+    } catch (e) { ra(null); }
+  });
+}
+function quenPhien() { KHO.phien = null; luuMay('phien', null); luuMay('phien_het', null); khoDuPhong(k => k.delete('phien')); }
+function nhoPhien(r) {
+  KHO.phien = r.phien; luuMay('phien', r.phien); luuMay('phien_het', String(r.hetHan)); luuMay('vai', r.toi.vai_tro); luuMay('ten_toi', r.toi.ten || null);
+  khoDuPhong(k => k.put({ phien: r.phien, vai: r.toi.vai_tro, ten: r.toi.ten || '' }, 'phien'));
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // xin máy đừng tự dọn
+}
 
 /* ═════════ ST4 – Đồng bộ ═════════ */
 async function taiLai() {
@@ -917,11 +951,15 @@ async function taiLai() {
   KHO.toi = r.toi; KHO.duLieu = r.duLieu || {};
   KHO.so = (KHO.duLieu.SoGiaDinh || [])[0] || null;
   Object.values(KHO.duLieu).forEach(b => Array.isArray(b) && b.forEach(x => x._dongBo = 'DA_DONG_BO'));
-  try { localStorage.setItem('bo_nho_' + r.toi.vai_tro, JSON.stringify({ toi: r.toi, duLieu: r.duLieu })); } catch (e) {}   // mở app lần sau hiện ngay
+  luuMay('ten_toi', r.toi.ten || null); if (KHO.phien) nhoPhien({ phien: KHO.phien, hetHan: r.hetHan || Date.now() + 30 * 864e5, toi: r.toi });
+  ghiBoNho();
   apHangCho(); KHO.so = (KHO.duLieu.SoGiaDinh || [])[0] || null;
   veTatCa(); henDongBo(0);
+  if (!$('s6').classList.contains('an')) veLuoiDM();                // đang ghi dở: thêm khoản mục mới của máy kia, giữ ô đã chọn
   return r;
 }
+// Bản trên máy để lần mở sau hiện ngay (cả danh mục, khoản vừa ghi)
+function ghiBoNho() { if (KHO.toi) try { localStorage.setItem('bo_nho_' + KHO.toi.vai_tro, JSON.stringify({ toi: KHO.toi, duLieu: KHO.duLieu })); } catch (e) {} }
 // Lưu tức thì (R2): ghi lên máy, trả kết quả ngay, không chờ Google. Hàng chờ cất trong máy (đóng app vẫn còn),
 // gửi nền theo lô (luuNhieu, giữ đúng thứ tự). Lỗi mạng: tự thử lại (R30). Máy chủ từ chối: trả lại bản cũ + báo.
 function docHangCho() { try { return (JSON.parse(docMay('hang_cho') || '[]') || []).map(x => (delete x.gui, x)); } catch (e) { return []; } }
@@ -957,7 +995,7 @@ async function dongBo() {
       const r = await goi('luuNhieu', { ds: lo.map(x => ({ bang: x.bang, banGhi: x.banGhi })) });
       let doi = false;
       lo.forEach((x, i) => { doi = nhanKetQua(x, r.kq[i] || { ok: true }) || doi; });
-      KHO.hangCho = KHO.hangCho.filter(x => !lo.includes(x)); KHO.lanLoi = 0; ghiHangCho();
+      KHO.hangCho = KHO.hangCho.filter(x => !lo.includes(x)); KHO.lanLoi = 0; ghiHangCho(); ghiBoNho();
       if (doi) veTatCa();
     } catch (e) {
       lo.forEach(x => delete x.gui);
@@ -1060,15 +1098,31 @@ function cuoiThang(d) { const [y, m] = d.split('-').map(Number); return y + '-' 
 /* ═════════ ST3 – Đăng nhập ═════════ */
 let vaiDangChon = null;
 function chonVai(v) { vaiDangChon = v; ['CHONG', 'VO'].forEach(x => $('vai-' + x).classList.toggle('dang-chon', x === v)); }
-function hienDangNhap() {
+// hetPhien = true: phiên hết hạn giữa chừng → chỉ hỏi mã khoá, giữ nguyên khoản đang ghi dở để mở lại
+let ghiDo = null;
+function hienDangNhap(hetPhien) {
+  ghiDo = hetPhien ? { vai: toi(), man: KHO.man, s6: !$('s6').classList.contains('an'), hop: !$('hop').classList.contains('an') } : null;
   $('app').classList.add('an'); $('s6').classList.add('an'); $('hop').classList.add('an'); $('s1').classList.remove('an');
   $('s1-mo').classList.remove('an'); $('s1-dat').classList.add('an'); $('ma-mo').value = '';
-  chonVai(docMay('vai') || vaiDangChon || 'CHONG');
+  const vai = docMay('vai'); chonVai(vai || vaiDangChon || 'CHONG');
+  hoiVai(!(hetPhien && vai));
+  if (hetPhien && vai) {
+    $('s1-ten').textContent = 'Chào ' + (docMay('ten_toi') || (vai === 'VO' ? 'Vợ' : 'Chồng'));
+    $('s1-ly-do').textContent = 'Phiên trên máy này đã hết. Nhập mã khoá để vào tiếp.' + (ghiDo.s6 ? ' Khoản đang ghi dở vẫn còn.' : '');
+  }
 }
-function batDau() {
-  const p = docMay('phien'), het = Number(docMay('phien_het') || 0);
-  if (p && het > Date.now()) { KHO.phien = p; return vaoApp(); }
-  quenPhien(); hienDangNhap();
+function hoiVai(hoi) { ['s1-nhan-vai', 's1-chon-vai', 'nut-lan-dau'].forEach(i => $(i).classList.toggle('an', !hoi)); ['s1-chao', 'nut-doi-nguoi'].forEach(i => $(i).classList.toggle('an', hoi)); }
+function moLaiGhiDo() {
+  const d = ghiDo; ghiDo = null; if (!d || d.vai !== toi()) return;
+  if (d.man && soSanSang()) diToi(d.man);
+  if (d.s6) $('s6').classList.remove('an');
+  if (d.hop) $('hop').classList.remove('an');
+}
+async function batDau() {
+  let p = docMay('phien');
+  if (!p) { const d = await khoDuPhong(k => k.get('phien')); if (d && d.phien) { p = d.phien; luuMay('phien', p); luuMay('vai', d.vai); luuMay('ten_toi', d.ten || null); } }
+  if (p) { KHO.phien = p; return vaoApp(); }          // còn hạn hay không do máy chủ quyết, máy không tự thoát
+  hienDangNhap(!!docMay('vai') && !docMay('da_thoat'));
 }
 function xuLyLoiMa(e) {
   const p = e.phanHoi || {};
@@ -1081,7 +1135,7 @@ async function moKhoa() {
   if (!vaiDangChon) return baoLoiS1('Chọn "Tôi là"');
   if (!ma) return baoLoiS1('Nhập mã khoá');
   $('nut-mo').disabled = true;
-  try { const r = await goi('dangNhap', { vaiTro: vaiDangChon, ma }); nhoPhien(r); baoLoiS1(''); vaoApp(); }
+  try { const r = await goi('dangNhap', { vaiTro: vaiDangChon, ma }); nhoPhien(r); luuMay('da_thoat', null); baoLoiS1(''); vaoApp(); }
   catch (e) { $('ma-mo').value = ''; xuLyLoiMa(e); }
   finally { $('nut-mo').disabled = false; }
 }
@@ -1092,7 +1146,7 @@ async function datMa() {
   if (!/^\d{6,8}$/.test(a)) return baoLoiS1('Mã khoá gồm 6–8 chữ số');
   if (a !== b) return baoLoiS1('Hai lần nhập không khớp');
   $('nut-dat').disabled = true;
-  try { const r = await goi('kichHoat', { vaiTro: vaiDangChon, maKichHoat: kh, maMoi: a }); nhoPhien(r); baoLoiS1(''); vaoApp(); }
+  try { const r = await goi('kichHoat', { vaiTro: vaiDangChon, maKichHoat: kh, maMoi: a }); nhoPhien(r); luuMay('da_thoat', null); baoLoiS1(''); vaoApp(); }
   catch (e) { xuLyLoiMa(e); }
   finally { $('nut-dat').disabled = false; }
 }
@@ -1100,7 +1154,7 @@ function baoLoiS1(chu) { $('s1-loi').textContent = chu; }
 async function khoaApp() {
   $('toast').classList.remove('hien');
   if (KHO.hangCho.length) { try { await dongBo(); } catch (e) {} }
-  const p = KHO.phien; try { localStorage.removeItem('bo_nho_' + toi()); } catch (e) {} quenPhien(); KHO.duLieu = {};
+  const p = KHO.phien; try { localStorage.removeItem('bo_nho_' + toi()); } catch (e) {} quenPhien(); KHO.duLieu = {}; luuMay('da_thoat', '1');
   hienDangNhap(); baoLoiS1('');
   if (p) { try { await fetch(CAU_HINH.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ phien: p, hanhDong: 'dangXuat' }) }); } catch (e) {} }
 }
@@ -1112,12 +1166,12 @@ async function vaoApp() {
   let c = null; try { c = JSON.parse(localStorage.getItem('bo_nho_' + docMay('vai')) || 'null'); } catch (e) {}
   if (c && c.duLieu) {                       // có bản trên máy: hiện ngay, lấy bản mới ở nền
     KHO.toi = c.toi; KHO.duLieu = c.duLieu; apHangCho(); KHO.so = (KHO.duLieu.SoGiaDinh || [])[0] || null;
-    veTatCa(); diToi(soSanSang() ? 'nha' : 's2');
+    veTatCa(); diToi(soSanSang() ? 'nha' : 's2'); moLaiGhiDo();
     taiLai().catch(e => { if (KHO.phien) toast('Đang dùng dữ liệu trên máy – chưa lấy được bản mới: ' + e.message); });
     return;
   }
   try { await taiLai(); } catch (e) { if (!KHO.phien) return; toast('Không tải được dữ liệu: ' + e.message); }
-  diToi(soSanSang() ? 'nha' : 's2');
+  diToi(soSanSang() ? 'nha' : 's2'); moLaiGhiDo();
 }
 function diToi(man) {
   if (!soSanSang() && man !== 'huongdan' && man !== 'nhapexcel') man = 's2';
@@ -1360,7 +1414,7 @@ function moS6(g, dien) {
   $('s6-vi2').innerHTML = tuyChonVi(vi2); if (vi2) $('s6-vi2').value = vi2;
   $('s6-ghi-chu').value = g ? (g.ghi_chu || '') : '';
   $('s6-nguoi').value = g ? (g.nguoi || toi()) : toi();
-  $('s6-loi').textContent = '';
+  $('s6-loi').textContent = ''; $('s6-dm').classList.remove('thieu'); $('s6').querySelector('.tam').scrollTop = 0;
   $('s6-xoa').classList.toggle('an', !g || S6.chiXem); $('s6-xoa').classList.remove('xac-nhan'); $('s6-xoa').textContent = 'Xoá khoản này';
   $('s6-luu').classList.toggle('an', S6.chiXem);
   $('s6-chi-xem').classList.toggle('an', !S6.chiXem);
@@ -1391,10 +1445,8 @@ function veS6() {
   $('s6-loai-o').classList.toggle('an', !laKhac);
   const L = laKhac ? S6.loai : t;
   // Danh mục
-  const dms = ds('DanhMuc').filter(d => !laDung(d.an) && d.nhom === (t === 'THU' ? 'THU' : 'CHI')).sort((a, b) => so(a.thu_tu) - so(b.thu_tu));
   $('s6-dm').classList.toggle('an', laKhac);
-  $('s6-dm').innerHTML = laKhac ? '' : dms.map(d => '<button type="button" data-dm="' + esc(d.ma) + '"' + (S6.dm === d.ma ? ' class="dang-chon"' : '') + '><span class="bt">' + esc(d.bieu_tuong || '•') + '</span>' + esc(d.ten) + '</button>').join('') +
-    (laQT() && !S6.chiXem ? '<button type="button" class="o-sua-dm" data-ql-dm="' + (t === 'THU' ? 'THU' : 'CHI') + '"><span class="bt">✎</span>Thêm, sửa danh mục</button>' : '');
+  veLuoiDM();
   // Trả nợ: gốc + lãi thay cho ô số tiền
   const traNo = L === 'TRA_NO';
   $('s6-goc-lai').classList.toggle('an', !traNo); $('s6-tien').classList.toggle('an', traNo);
@@ -1422,6 +1474,12 @@ function veS6() {
   $('s6-goi-y').classList.toggle('an', !goiY || !laKhac); $('s6-goi-y').textContent = goiY || '';
   if (L === 'BAN_TS') capNhatConLai();
 }
+function veLuoiDM() {
+  const t = S6.tab === 'THU' ? 'THU' : 'CHI';
+  const dms = ds('DanhMuc').filter(d => d.nhom === t && (!laDung(d.an) || d.ma === S6.dm)).sort((a, b) => so(a.thu_tu) - so(b.thu_tu));
+  $('s6-dm').innerHTML = S6.tab === 'KHAC' ? '' : dms.map(d => '<button type="button" data-dm="' + esc(d.ma) + '"' + (S6.dm === d.ma ? ' class="dang-chon"' : '') + '><span class="bt">' + esc(d.bieu_tuong || '•') + '</span>' + esc(d.ten) + '</button>').join('') +
+    (laQT() && !S6.chiXem ? '<button type="button" class="o-sua-dm" data-ql-dm="' + t + '"><span class="bt">✎</span>Thêm, sửa danh mục</button>' : '');
+}
 function capNhatConLai() {
   const ts = ds('TaiSan').find(x => x.ma === $('s6-ts').value); if (!ts) return;
   ganTien($('s6-con-lai'), Math.max(0, giaTriTS(ts, $('s6-ngay').value || homNay()) - docTien($('s6-tien'))));
@@ -1431,8 +1489,11 @@ function chonDanhMuc(ma) {
   // R14: danh mục chuyển đổi → tự đổi loại
   if (d.loai_mac_dinh === 'MUA_TS') { S6.tab = 'KHAC'; S6.loai = 'MUA_TS'; S6.dm = null; veS6(); toast('Đây là mua tài sản, không tính vào chi. Chọn tài sản bên dưới'); return; }
   if (d.loai_mac_dinh === 'TRA_LAI') { const t = docTien($('s6-tien')); S6.tab = 'KHAC'; S6.loai = 'TRA_NO'; S6.dm = null; veS6(); if (t) ganTien($('s6-lai'), t); toast('Lãi vay ghi ở "Trả nợ", phần lãi tính vào chi'); return; }
-  S6.dm = ma; veS6();
+  S6.dm = ma;                                                       // chỉ đổi ô được chọn, không vẽ lại cả lưới dưới ngón tay
+  $$('#s6-dm [data-dm]').forEach(b => b.classList.toggle('dang-chon', b.dataset.dm === ma));
+  $('s6-dm').classList.remove('thieu'); if ($('s6-loi').textContent === LOI_DM) $('s6-loi').textContent = '';
 }
+const LOI_DM = 'Chọn khoản mục ở trên';
 async function luuS6() {
   if (S6.chiXem) return;
   const L = S6.tab === 'KHAC' ? S6.loai : S6.tab;
@@ -1443,7 +1504,7 @@ async function luuS6() {
   if (KHO.so && ngay < KHO.so.ngay_bat_dau) return loi('Ngày trước ngày bắt đầu sổ (' + ngayVN(KHO.so.ngay_bat_dau) + ')');
   if (kyDaKhoa(ngay)) return loi(chuThang(ngay.slice(0, 7)) + ' đã khoá. Mở khoá ở Chốt tháng rồi ghi');
   if (L !== 'TRA_NO' && !tien) return loi('Nhập số tiền');                                             // DC-S6
-  if ((L === 'CHI' || L === 'THU') && !S6.dm) return loi('Chọn danh mục');
+  if ((L === 'CHI' || L === 'THU') && !S6.dm) { document.activeElement && document.activeElement.blur(); $('s6-dm').classList.add('thieu'); $('s6-dm').scrollIntoView({ block: 'center', behavior: 'smooth' }); return loi(LOI_DM); }
   if (!vi) return loi('Chọn ví');
   if (L === 'CHUYEN_VI' && $('s6-vi2').value === vi) return loi('Chọn hai ví khác nhau');
   if (['MUA_TS', 'BAN_TS', 'CHO_VAY', 'THU_NO'].includes(L) && (!ts || ts === '__moi')) return loi('Chọn tài sản');
@@ -3063,6 +3124,7 @@ document.addEventListener('click', async e => {
 /* ═════════ Gắn sự kiện ═════════ */
 $('nut-dat').addEventListener('click', datMa);
 $('nut-mo').addEventListener('click', moKhoa);
+$('nut-doi-nguoi').addEventListener('click', () => { ghiDo = null; hoiVai(true); });
 $('ma-mo').addEventListener('keydown', e => { if (e.key === 'Enter') moKhoa(); });
 $('ma-lai').addEventListener('keydown', e => { if (e.key === 'Enter') datMa(); });
 ['CHONG', 'VO'].forEach(v => $('vai-' + v).addEventListener('click', () => chonVai(v)));
@@ -3091,6 +3153,21 @@ $('s6-xoa').addEventListener('click', xoaS6);
 $('s6-tab').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S6.tab = b.dataset.tab; S6.dm = null; veS6(); });
 $('s6-loai').addEventListener('change', () => { S6.loai = $('s6-loai').value; veS6(); });
 $('s6-dm').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (b && !S6.chiXem) chonDanhMuc(b.dataset.dm); });
+// Chạm khi bàn phím đang mở: nhận ngay lúc nhấc ngón tay, không chờ "click" (bàn phím sập làm màn hình trôi, click rơi mất)
+function chamNgay(vung, chon, lam) {
+  let bd = null, nhan = false;
+  vung.addEventListener('pointerdown', e => { const b = e.pointerType !== 'mouse' && e.target.closest(chon); nhan = false; bd = b ? { b, x: e.clientX, y: e.clientY } : null; });
+  vung.addEventListener('pointercancel', () => { bd = null; });
+  vung.addEventListener('pointerup', e => { const d = bd; bd = null; if (!d || d.b.disabled || Math.abs(e.clientX - d.x) > 12 || Math.abs(e.clientY - d.y) > 12) return; nhan = true; lam(d.b); });
+  vung.addEventListener('touchend', e => { if (nhan) { nhan = false; e.preventDefault(); } }, { passive: false });
+}
+chamNgay($('s6-dm'), '[data-dm]', b => { if (S6.chiXem) return; const o = document.activeElement; chonDanhMuc(b.dataset.dm); if (o && o.id === 's6-tien' && docTien(o)) o.blur(); });
+chamNgay($('s6-luu').parentNode, '#s6-luu', () => luuS6());
+// Bàn phím mở: thu tấm ghi vào đúng phần màn hình còn thấy, để cuộn được tới khoản mục cuối
+(() => { const v = window.visualViewport; if (!v) return;
+  const tinh = () => { const mo = v.scale < 1.05 && window.innerHeight - v.height > 120, g = document.documentElement;
+    g.classList.toggle('co-ban-phim', mo); if (mo) { g.style.setProperty('--vt', v.offsetTop + 'px'); g.style.setProperty('--vh', v.height + 'px'); } };
+  v.addEventListener('resize', tinh); v.addEventListener('scroll', tinh); })();
 [$('s6-tien'), $('s6-goc'), $('s6-lai'), $('s6-con-lai')].forEach(boDinhDangTien);
 $('s6-tien').addEventListener('input', () => { if (S6.tab === 'KHAC' && S6.loai === 'BAN_TS') capNhatConLai(); });
 $('s6-ts').addEventListener('change', () => {
